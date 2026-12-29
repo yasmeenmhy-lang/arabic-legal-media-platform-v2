@@ -78,7 +78,7 @@ function IndicatorShell({ id, title, tone, badge, defaultOpen = false, staticSum
   );
 }
 
-// سلم المالكة: مرتفع أحمر، متوسط برتقالي، منخفض أصفر فاتح — والأخضر محجوز
+// السلم المعتمد للألوان: مرتفع أحمر، متوسط برتقالي، منخفض أصفر فاتح — والأخضر محجوز
 // لانعدام المخاطر وحده (تحكمه hasNoRisks في البطاقة نفسها)
 export function riskKpiTone(risk: RiskLevel) {
   if (risk === "بالغ" || risk === "حرج" || risk === "مرتفع") return "danger" as const;

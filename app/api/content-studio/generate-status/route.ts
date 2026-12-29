@@ -47,7 +47,7 @@ export async function GET(request: Request) {
       try { sources = JSON.parse(job.sources_json); } catch { sources = undefined; }
     }
     // ملخص إنفاذ المادة (١٠) المعقَّم — تحفظه الواجهة مع النسخة في السجل فلا يضيع
-    // سياق المصارحة عند فتح النسخة لاحقاً (بقرار المالكة في المراجعة قبل النشر)
+    // سياق المصارحة عند فتح النسخة لاحقاً (بقرار معتمد في المراجعة قبل النشر)
     let sourceGovernance: unknown;
     if (job.enforcement_json) {
       try { sourceGovernance = JSON.parse(job.enforcement_json); } catch { sourceGovernance = undefined; }

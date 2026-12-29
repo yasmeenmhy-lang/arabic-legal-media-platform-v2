@@ -41,7 +41,7 @@ const chipText: Record<Tone, string> = {
   neutral: "text-slate-600",
 };
 
-// سلم المالكة: مرتفع أحمر، متوسط برتقالي، منخفض أصفر فاتح، ولا مخاطر أخضر
+// السلم المعتمد للألوان: مرتفع أحمر، متوسط برتقالي، منخفض أصفر فاتح، ولا مخاطر أخضر
 // بلفظه «لا يوجد مخاطر» — المعيار العددي نفسه في كل الشاشات (hasNoRisks)
 function riskChip(review: ReviewResult): { value: string; tone: Tone } {
   if (review.analysisMode === "pattern-only" || review.evaluationIncomplete) return { value: "—", tone: "neutral" };

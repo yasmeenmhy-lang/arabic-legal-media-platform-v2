@@ -264,7 +264,7 @@ export async function buildReviewResult(
   // تقرير التحقق الحي (بصيغته المميزة «غير مطابق») — بلا مساس بالقاضي أو المقيّم
   // أو معادلاتهما، وبلا تحويل بين نوعي المخالفة.
   const unmatchedCitations = (context.verificationBriefing?.match(/«غير مطابق»/g) ?? []).length;
-  // ★ بوابة اكتمال الإثبات (بقرار المالكة — قناة الحوكمة، لا القاضي ولا المقيّم):
+  // ★ بوابة اكتمال الإثبات (بقرار معتمد — قناة الحوكمة، لا القاضي ولا المقيّم):
   // حكم حتمي من ملف النسخة والنص: الادعاءات المحتاجة إثباتاً والمثبت منها وسبب
   // غير المثبت (التقني مميزاً)، والأحكام الجوهرية المغفلة، والتفاصيل خارج الخريطة.
   // أسبابه تدخل قرار النشر مسماة، وخلاصته بالأعداد الفعلية تُعرض — لا عبارات عامة.
@@ -273,7 +273,7 @@ export async function buildReviewResult(
         unsupportedDetails: article10ViolationsWithProof(text, provenExcerpts(context.sourceDossier)).map((v) => v.split(":")[0].trim()),
       })
     : undefined;
-  // (بقرار المالكة — «ماهذا»): سبب واحد ملخص بالأعداد لا سبب مكرر لكل ادعاء —
+  // (بقرار معتمد — «ماهذا»): سبب واحد ملخص بالأعداد لا سبب مكرر لكل ادعاء —
   // التفصيل ادعاءً ادعاءً موضعه خريطة الاستناد، وقرار النشر يقرأ بجملة واحدة
   const completenessReasons = completenessVerdict && !completenessVerdict.ready
     ? [`غير جاهز للنشر — اكتمال الإثبات: ${describeEvidenceState(completenessVerdict)}`]

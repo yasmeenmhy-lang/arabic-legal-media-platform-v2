@@ -46,7 +46,7 @@ export type Article10Enforcement = {
   outcome: string;                            // النتيجة النهائية
 };
 
-// تعقيم سجل الإنفاذ قبل الحفظ الدائم (بقرار المالكة: لا نص محتوى في السجل) —
+// تعقيم سجل الإنفاذ قبل الحفظ الدائم (بقرار معتمد: لا نص محتوى في السجل) —
 // تُحفظ تسمية الفئة وحدها دون المقتطف النصي.
 export function sanitizeEnforcementForStorage(e: Article10Enforcement): Article10Enforcement {
   return {

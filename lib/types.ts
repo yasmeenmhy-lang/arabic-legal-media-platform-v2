@@ -468,7 +468,7 @@ export type ReviewResult = {
    * فتحفظه الواجهة مع النسخة نفسها: تحديث حالة لا إعادة بناء */
   sourceDossier?: SourceDossier;
   /** حكم اكتمال الإثبات وخلاصته بالأعداد الفعلية — تفسير قرار النشر من حالة
-   * الملف لا من عبارات عامة (بقرار المالكة، ضمن حوكمة المصادر لا القاضي) */
+   * الملف لا من عبارات عامة (بقرار معتمد، ضمن حوكمة المصادر لا القاضي) */
   sourceCompleteness?: { verdict: CompletenessVerdict; summary: string };
   governedRewrites: GovernedRewriteSuggestion[];
   traceability: ReviewTraceability;

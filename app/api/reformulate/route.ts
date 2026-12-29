@@ -186,13 +186,13 @@ async function runReformulation(data: z.infer<typeof schema>, apiKey: string): P
       const research = intent.claims.some((c) => c.needsProof) ? await researchClaimsWithExpansion(intent) : null;
       activeDossier = buildDossier(intent, research?.findings ?? [], isSaudiOfficialUrl);
       if (research?.trace?.length) activeDossier = { ...activeDossier, researchTrace: research.trace };
-      // الفتح شرط الإثبات (بقرار المالكة): فتح الصفحات فعلياً والاستخراج بنوع الوثيقة
+      // الفتح شرط الإثبات (بقرار معتمد): فتح الصفحات فعلياً والاستخراج بنوع الوثيقة
       activeDossier = await openAndExtract(activeDossier, intent);
       // ★ الرسمية بالإثبات + طلب الأصل (المادة ٤: الأصل لا الناقل) — في المحرك الواحد
       if (research) activeDossier = await pursueAttestedOrigins(activeDossier, intent, research.findings);
       if (refreshSources) {
         activeDossier = { ...activeDossier, refreshedAt: new Date().toISOString() };
-        // ★ (بقرار المالكة): فشل الشبكة يمس التحقق الحالي فقط ولا يمحو المعرفة —
+        // ★ (بقرار معتمد): فشل الشبكة يمس التحقق الحالي فقط ولا يمحو المعرفة —
         // إن أخفقت إعادة البناء تقنياً (لا رفضاً موضوعياً) وكان للنسخة ملف سابق
         // بادعاءات مثبتة، يُبقى الملف السابق «آخر نسخة متحقق منها» كما هو،
         // مع ملاحظة صريحة أن إعادة التحقق الحالية تعذرت تقنياً.
@@ -247,7 +247,7 @@ async function runReformulation(data: z.infer<typeof schema>, apiKey: string): P
       .filter((s) => s.linkedClaimIds.some((id) => proven.some((c) => c.id === id)))
       .map((s) => ({ title: s.title, url: s.url }));
 
-    // ★ سلوك التسليم المعتمد (بقرار المالكة الأخير قبل الجولة): تعذر الإثبات لا
+    // ★ سلوك التسليم المعتمد (بالقرار المعتمد الأخير قبل الجولة): تعذر الإثبات لا
     // يحجب الصياغة — تُكتب بلا الادعاءات غير المثبتة كلياً، والملاحظة المرافقة
     // توضح الحال (والتقني مبين بصفته لا كغياب مصدر)، والجاهزية تُمنع حتى المعالجة.
     if (unproven.length > 0) {
@@ -434,7 +434,7 @@ async function runReformulation(data: z.infer<typeof schema>, apiKey: string): P
       return { ok: false, status: 422, error: NON_COMPLIANT_MESSAGE };
     }
 
-    // ★ المنفّذ البرمجي الحتمي للمادة (١٠) على الصياغة النهائية — بقرار المالكة
+    // ★ المنفّذ البرمجي الحتمي للمادة (١٠) على الصياغة النهائية — بقرار معتمد
     // الملزم: لا مصدر ⇒ لا تفصيلة نظامية. تُرصد بالكود، وتُمنح جولة تصحيح محددة،
     // فإن بقيت لا تُسلَّم الصياغة ويُعرض التصريح فقط.
     let a10 = article10ViolationsWithProof(suggestedText, proofList);
@@ -466,7 +466,7 @@ async function runReformulation(data: z.infer<typeof schema>, apiKey: string): P
     }
 
     // «المصادر المستخدمة» من الملف — لا تختفي لغياب الرابط من متن الصياغة
-    // (بقرار المالكة: لا روابط داخل المتن أصلاً). الملف يعود مع الصياغة موسوماً
+    // (بقرار معتمد: لا روابط داخل المتن أصلاً). الملف يعود مع الصياغة موسوماً
     // بالاستخدام الفعلي ومعه حكم اكتمال الإثبات المحسوب على النص المسلَّم.
     let deliveredDossier = activeDossier ? markUsedSources(activeDossier, suggestedText) : undefined;
     if (deliveredDossier) {
@@ -514,7 +514,7 @@ export async function POST(request: Request) {
         try { const l = ledgerDb(); if (l && costUsd > 0) await deductUsd(l, costUsd); } catch { /* دفتر اختياري */ }
         return costUsd;
       };
-      // السجل الدائم (بقرار المالكة): لكل مهمة — الاستدعاءات تفصيلاً والإجمالي والزمن
+      // السجل الدائم (بقرار معتمد): لكل مهمة — الاستدعاءات تفصيلاً والإجمالي والزمن
       const persistJobLog = async (costUsd: number) => {
         try {
           const m = currentMeter();

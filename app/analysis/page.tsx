@@ -273,7 +273,7 @@ export default function ContentReviewPage() {
   // وتُعرض مثبتة في التحليل التفصيلي — كانت تُعرض في الاستديو وحده فتضيع
   const [savedWebSources, setSavedWebSources] = useState<{ title: string; url: string }[]>([]);
   // سجل حوكمة المصادر المحفوظ مع النسخة — تصريح المادة (١٠) يظهر عند الفتح
-  // والمراجعة والتصدير ملاحظةً مرافقة، فلا يضيع سياق المصارحة (بقرار المالكة)
+  // والمراجعة والتصدير ملاحظةً مرافقة، فلا يضيع سياق المصارحة (بقرار معتمد)
   const [savedGovernance, setSavedGovernance] = useState<{ notice?: string; article10Applied?: boolean; article10Decision?: string; officialSourceFound?: boolean; officialSources?: { title: string; url: string }[]; enforcementReasons?: string[] } | null>(null);
   // ★ ملف المصادر المرافق للنسخة (قاعدة المحرك الواحد): المرجع الوحيد للمصادر —
   // يُقرأ من النسخة المحفوظة، يُرسل للمدقق فيتحقق من خريطته أولاً، ويُحفظ محدَّثاً
@@ -560,7 +560,7 @@ export default function ContentReviewPage() {
   const analyzedTextRef = useRef<string>("");
 
   // حقول الإطار (نوع/جمهور/هدف/تخصص/قناة/حد) تُدخَل في مركز المحتوى — تُخفى هنا منعاً
-  // للتكرار (بقرار المالكة). المراجعة تعمل على النص وحده؛ النوع الافتراضي «منشور».
+  // للتكرار (بقرار معتمد). المراجعة تعمل على النص وحده؛ النوع الافتراضي «منشور».
   const showFrameworkFields = false;
   const hasReviewContext = Boolean(kind && audience && purpose && specialty);
   // شرط «التعديل قبل إعادة التحليل» يسري فقط على محتوى نتائجه معروضة فعلاً (review) —
@@ -679,7 +679,7 @@ export default function ContentReviewPage() {
         setScriptStyle(pending.scriptStyle ?? "");
         setArticleLength(pending.articleLength ?? "");
         setContentId(pending.contentId);
-        // ★ (بقرار المالكة — حُذفت): الرسالة كانت تبقى ولا يُمحى السجل المعلّق،
+        // ★ (بقرار معتمد — حُذفت): الرسالة كانت تبقى ولا يُمحى السجل المعلّق،
         // فتتكرر عند كل فتح. النص يُستعاد صامتاً والسجل يُمحى فور أداء غرضه.
         try { window.localStorage.removeItem(scopedKey(PENDING_REVIEW_KEY)); } catch { /* تجاهل */ }
       } else {
@@ -1083,7 +1083,7 @@ export default function ContentReviewPage() {
   function downloadWord() {
     if (!report) return;
     const findings = sortedFindings.map((item) => `<h3>${item.title}</h3><p><b>الدليل:</b> ${item.evidence}</p><p><b>المرجع:</b> ${item.sourceDocument} — ${item.legalReference}</p><p><b>الإجراء:</b> ${item.suggestedSaferWording}</p>`).join("");
-    // تصريح المادة (١٠) يرافق التصدير ملاحظةً مستقلة لا جزءاً من متن المحتوى (بقرار المالكة)
+    // تصريح المادة (١٠) يرافق التصدير ملاحظةً مستقلة لا جزءاً من متن المحتوى (بقرار معتمد)
     const governanceNote = savedGovernance?.notice
       ? `<p><b>ملاحظة حوكمة المصادر المرافقة:</b> ${savedGovernance.notice}</p>`
       : "";
@@ -1459,7 +1459,7 @@ export default function ContentReviewPage() {
                     const v = r.versions.find((x) => x.version === r.currentVersion) ?? r.versions.at(-1);
                     return v?.topic?.trim() || deriveContentTitle(v?.body ?? "") || r.title;
                   };
-                  // ★ (بقرار المالكة): الترتيب الافتراضي بالأحدث إنشاءً — نفس ترتيب
+                  // ★ (بقرار معتمد): الترتيب الافتراضي بالأحدث إنشاءً — نفس ترتيب
                   // السجل، ثابت على كل الأجهزة (createdAt مُزامَن)
                   const matches = savedRecords
                     .filter((r) => !query || prefixMatch(query, titleOf(r)))
@@ -2105,7 +2105,7 @@ export default function ContentReviewPage() {
           </details>
         ) : null}
         {/* ★ تصريح المادة (١٠) المحفوظ مع النسخة — ملاحظة مرافقة أعلى المحتوى، لا جزء
-            من متنه (بقرار المالكة): يظهر عند الفتح من السجل فلا تبدو المادة موثقة وهي
+            من متنه (بقرار معتمد): يظهر عند الفتح من السجل فلا تبدو المادة موثقة وهي
             صيغت بلا مصدر رسمي */}
         {savedGovernance?.notice ? (
           <div className="mt-3 rounded-xl border border-warning/40 bg-warningSoft px-4 py-3">
@@ -2186,7 +2186,7 @@ export default function ContentReviewPage() {
                       </p>
                     ) : null}
                     {/* خريطة الاستناد: الدليل المستخرج بمحدد موضعه وطبيعته ونصه الداعم
-                        وحالة تحققه وموضع استخدامه في المحتوى (بقرار المالكة) */}
+                        وحالة تحققه وموضع استخدامه في المحتوى (بقرار معتمد) */}
                     {claimEvidence.length > 0 ? claimEvidence.map((e) => (
                       <div key={e.id} className="mt-1.5 rounded-md border border-line bg-white p-2.5">
                         <p className="text-xs font-semibold leading-5 text-ink">
@@ -2297,7 +2297,7 @@ export default function ContentReviewPage() {
         ) : null}
         <div className={`analysis-action-cluster mt-4 flex flex-wrap gap-3 ${hasSelectedContent ? "" : "hidden"}`}>
           {/* أزرار العمل تظهر مع المحتوى المختار؛ وبعد ظهور النتائج يصبح زر التحليل «إعادة التحليل» بلا حاجة لدخول وضع التعديل */}
-          {/* عدّاد التقدم داخل الزر أثناء التحليل (بقرار المالكة) */}
+          {/* عدّاد التقدم داخل الزر أثناء التحليل (بقرار معتمد) */}
           <Button className="analysis-action-primary" size="lg" onClick={() => runReview(false)} disabled={loading || !canAnalyze} leadingIcon={loading ? <DgaSpinner size="sm" tone="violet" /> : <FileText size={17} />}>{loading ? `جارٍ التحليل… ${analyzePct}%` : review || contentId ? "إعادة التحليل" : "تحليل المحتوى"}</Button>
           {review && !isEditing ? <Button className="analysis-action-secondary" variant="secondary" onClick={beginEditing} leadingIcon={<Edit3 size={16} />}>تعديل</Button> : null}
           {isEditing && contentId ? <Button className="analysis-action-secondary" variant="secondary" onClick={saveEdits} disabled={loading || text.trim().length < 5} leadingIcon={<Save size={16} />}>حفظ التعديلات</Button> : null}
@@ -2637,7 +2637,7 @@ export default function ContentReviewPage() {
               return reasons.length ? (
                 <div className="mt-3 rounded-lg bg-red-50 p-3 text-sm leading-6 text-red-800">
                   <p className="font-semibold">يتعذّر اعتماد النسخة الحالية للأسباب التالية:</p>
-                  {/* (بقرار المالكة): حُذفت جملة «لن يؤدي الاعتماد إلى إخفاء ملاحظة
+                  {/* (بقرار معتمد): حُذفت جملة «لن يؤدي الاعتماد إلى إخفاء ملاحظة
                       حرجة أو تجاوزها» — الأسباب أعلاه تقول ذلك بنفسها، وطمأنةٌ زائدة
                       على قائمة أسباب صريحة لا تضيف معلومة. */}
                   <ul className="mt-1 list-disc space-y-1 pr-5">{reasons.map((reason) => <li key={reason}>{reason}</li>)}</ul>

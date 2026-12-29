@@ -88,7 +88,7 @@ const VISUAL_ENGINE_LABELS: Record<string, string> = {
   storyboard: "ستوري بورد", motion_script: "مخطط موشن جرافيك",
 };
 
-// أنواع المرئيات موسومة «قريبًا» بقرار المالكة (جودتها تحتاج عملاً أكثر) — تُعرض معطّلة
+// أنواع المرئيات موسومة «قريبًا» بقرار معتمد (جودتها تحتاج عملاً أكثر) — تُعرض معطّلة
 // غير مفعّلة الآن، وتُفعَّل لاحقاً عند اكتمال جودتها.
 const SOON_KINDS = new Set<ContentKind>(["visual_content", "infographic", "publishing_plan", "script"]);
 
@@ -264,7 +264,7 @@ const purposes = [
   "مشاركة معرفية وأكاديمية",
   "التعريف بالخبرات والمشاركات المهنية",
   "مساهمة مجتمعية وعمل تطوعي",
-  // (بقرار المالكة): خيار «لا يوجد هدف محدد» — يمر للكاتب والمحاكم كسياق عام
+  // (بقرار معتمد): خيار «لا يوجد هدف محدد» — يمر للكاتب والمحاكم كسياق عام
   // محايد لا كادعاء هدف. («أخرى» أُزيلت: بلا حقل نص حر تكرارٌ لهذا الخيار)
   "لا يوجد هدف محدد",
 ];
@@ -498,7 +498,7 @@ function sevTag(severity: "critical" | "high" | "medium" | "low") {
   return { label: "منخفض", cls: "bg-slate-100 text-slate-600" };
 }
 
-// سلم المالكة: مرتفع أحمر، متوسط برتقالي، منخفض أصفر فاتح — والأخضر محجوز
+// السلم المعتمد للألوان: مرتفع أحمر، متوسط برتقالي، منخفض أصفر فاتح — والأخضر محجوز
 // لانعدام المخاطر وحده (hasNoRisks)
 function riskKpiTone(risk: RiskLevel) {
   if (risk === "بالغ" || risk === "حرج" || risk === "مرتفع") return "danger" as const;
@@ -779,7 +779,7 @@ export default function ContentStudioPage() {
   const [generatedGovernance, setGeneratedGovernance] = useState<ReturnType<typeof toStoredGovernance>>(undefined);
   // ملف المصادر — المرجع الوحيد: يُحفظ جزءاً من النسخة وينتقل معها (قاعدة المحرك الواحد)
   const [generatedDossier, setGeneratedDossier] = useState<SourceDossier | undefined>(undefined);
-  // إشعار المصارحة: طُلب مرجع ولم يُعثر عليه — يُعرض صراحةً بدل الصمت (بقرار المالكة)
+  // إشعار المصارحة: طُلب مرجع ولم يُعثر عليه — يُعرض صراحةً بدل الصمت (بقرار معتمد)
   const [generatedSourceNote, setGeneratedSourceNote] = useState("");
   // معاينة المحتوى المقترح بعرض قراءة نظيف بدل صندوق التحرير (بطلب معتمد)
   const [previewGenerated, setPreviewGenerated] = useState(false);
@@ -841,7 +841,7 @@ export default function ContentStudioPage() {
   // Action feedback
   const [actionMsg, setActionMsg] = useState("");
 
-  // مفتاح «تعزيز بمصدر» مطفأ افتراضياً لكل الأنواع — بقرار المالكة قبل جولة
+  // مفتاح «تعزيز بمصدر» مطفأ افتراضياً لكل الأنواع — بقرار معتمد قبل جولة
   // التحقق: «يفتحه المستخدم نفسه». تغيير النوع يعيده مطفأً، وقلب المستخدم يُحترم.
   useEffect(() => {
     if (!kind) return;
@@ -1110,7 +1110,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
       try {
         const res = await fetch(`/api/content-studio/generate-status?id=${encodeURIComponent(jobId)}`);
         const data = (await res.json()) as { status?: string; text?: string; error?: string; truncated?: boolean; partial?: string; review?: ReviewResult; sources?: Source[]; sourceNote?: string; sourceGovernance?: ServerGovernance; sourceDossier?: SourceDossier; costUsd?: number; balanceUsd?: number };
-        // ★ (بقرار المالكة المحدث — «ليش ما يعرضه وهو يحلل»): أثناء الإنشاء النشط
+        // ★ (قرار معتمد محدث — عرض النص فور اعتماده دون انتظار اكتمال التحليل): أثناء الإنشاء النشط
         // تُعرض المسودة حية فور استقرارها موسومة «تحقق نهائي يجري الآن — قد يُحدَّث
         // النص تلقائياً»، فيقرأ المستخدم بينما القاضي والمقيّم يعملان. ويبقى منع
         // المسودات المعلقة من جلسات سابقة كما هو: الاستئناف لا يمرر onDraft أصلاً.
@@ -1185,14 +1185,14 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
       inputs = parsed.inputs;
     } catch { /* قيمة تالفة */ }
     if (!jobId) {
-      // بقرار المالكة قبل جولة التحقق: فتح الصفحة من جديد = نموذج نظيف دائماً —
+      // بقرار معتمد قبل جولة التحقق: فتح الصفحة من جديد = نموذج نظيف دائماً —
       // لا استعادة لمدخلات قديمة. يُستثنى فقط استئناف مهمة ما زالت تعمل فعلاً
       // (أدناه) كي لا تضيع نتيجة إنشاء اكتمل في الخادم.
       try { window.localStorage.removeItem(scopedKey(PENDING_GENERATION_KEY)); } catch { /* تجاهل */ }
       return;
     }
     // مهمة قديمة تجاوزت حدّ الخادم (نحو ٦ دقائق) ميتة قطعاً — لا تُستأنف ولا
-    // تُستعاد مدخلاتها (النموذج النظيف بقرار المالكة).
+    // تُستعاد مدخلاتها (النموذج النظيف بقرار معتمد).
     const stale = startedAt > 0 && Date.now() - startedAt > 6 * 60 * 1000;
     if (stale) {
       try { window.localStorage.removeItem(scopedKey(PENDING_GENERATION_KEY)); } catch { /* تجاهل */ }
@@ -1390,7 +1390,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
         setScriptStyle(pending.scriptStyle ?? "");
         setArticleLength(pending.articleLength ?? "");
         setContentId(pending.contentId);
-        // ★ (بقرار المالكة — حُذفت): كانت تُعرض رسالة «استُعيد نصك…» ولا يُحذف
+        // ★ (بقرار معتمد — حُذفت): كانت تُعرض رسالة «استُعيد نصك…» ولا يُحذف
         // السجل المعلّق، فتعود الرسالة كل فتح وتظل أربعاً وعشرين ساعة، وتظهر
         // مرتين لأنها مرسومة في موضعين. النص يُستعاد صامتاً، والسجل يُمحى فور
         // أداء غرضه — فلا تعليق ولا رسالة عالقة.
@@ -1474,7 +1474,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
     setReview(null);
     setImprovedTextAI("");
     setImprovedError("");
-    // ★ (بقرار المالكة): المراجعة السريعة بلا إطار — لا تُنسب للنص صفة نوع لم
+    // ★ (بقرار معتمد): المراجعة السريعة بلا إطار — لا تُنسب للنص صفة نوع لم
     // يخترها المستخدم («منشور توعوي» ونحوه): التسمية والسياق «نص للمراجعة» محايد،
     // فلا يحاكم القاضي النص بمقتضيات نوعٍ مفترض ولا يظهر في السجل نوع مزعوم.
     const contentTypeLabel = path === "review" ? "نص للمراجعة" : contentKindLabels[kind];
@@ -2582,7 +2582,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
     }
   }, [path, review, generatedText, reviewText]);
 
-  // ★ (بقرار المالكة): مسار المراجعة بلا نموذج إطار إطلاقاً — مراجعة سريعة دائماً:
+  // ★ (بقرار معتمد): مسار المراجعة بلا نموذج إطار إطلاقاً — مراجعة سريعة دائماً:
   // سياق مهني عام محايد يُهيأ تلقائياً، والنص يُدخل مباشرة، والفحوص كاملة كما هي.
   // القيم لا تُكتب فوق قيم محتوى محمَّل من السجل (تُملأ فقط إن كانت فارغة).
   useEffect(() => {
@@ -2688,9 +2688,9 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
       )}
       {!path ? <span className="entry-pointer-glow" aria-hidden="true" /> : null}
 
-      {/* (بقرار المالكة): زر «المراجعة السريعة» أُلغي — المسار كله صار سريعاً تلقائياً */}
+      {/* (بقرار معتمد): زر «المراجعة السريعة» أُلغي — المسار كله صار سريعاً تلقائياً */}
 
-      {/* ── 1. Context selectors ── (مسار المراجعة بلا إطار إطلاقاً — بقرار المالكة) */}
+      {/* ── 1. Context selectors ── (مسار المراجعة بلا إطار إطلاقاً — بقرار معتمد) */}
       {path && path !== "review" && (
       <Panel>
         <SectionTitle
@@ -2709,7 +2709,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           </summary>
           <div className="pt-5">
 
-        {/* مؤشّر المراحل — كل الخطوات قابلة للنقر للانتقال المباشر (بقرار المالكة)،
+        {/* مؤشّر المراحل — كل الخطوات قابلة للنقر للانتقال المباشر (بقرار معتمد)،
             وزر «التالي» باقٍ كما هو؛ اكتمال الحقول المطلوبة يُفحص عند التوليد لا هنا */}
         <div className="mb-5">
           <div className="mb-2 flex items-center justify-between text-xs">
@@ -3813,7 +3813,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
 
           {/* تعزيز بمصدر — مفتاح واحد ظاهر في كل الأنواع المؤهلة، وقرار المستخدم
               فيه هو المرجع الوحيد ويُحترم في الاتجاهين. مطفأ افتراضياً لكل الأنواع
-              (بقرار المالكة: يفتحه المستخدم نفسه)، والبحث محكوم بوثيقة حوكمة
+              (بقرار معتمد: يفتحه المستخدم نفسه)، والبحث محكوم بوثيقة حوكمة
               المصادر في الخادم. */}
           {canSupportSource && source && (
             <div className="mb-4 rounded-lg border border-line bg-paper/40 p-4">

@@ -320,7 +320,7 @@ export function ReviewRiskSection() {
           <p className="text-base font-normal text-ink">مؤشرات المخاطر لهذه المراجعة</p>
           <p className="mt-1 text-xs leading-6 text-ink/55">تعرض هذه الشاشة مستوى المخاطر وسبب التصنيف فقط.</p>
         </div>
-        {/* سلم المالكة: مرتفع أحمر، متوسط برتقالي، منخفض أصفر فاتح */}
+        {/* السلم المعتمد للألوان: مرتفع أحمر، متوسط برتقالي، منخفض أصفر فاتح */}
         <StatusBadge tone={riskDisplay(snapshot.risk.level as RiskLevel).tone}>{riskDisplayLabel(snapshot.risk.level as RiskLevel)}</StatusBadge>
       </div>
       <div className="grid gap-4 lg:grid-cols-3">

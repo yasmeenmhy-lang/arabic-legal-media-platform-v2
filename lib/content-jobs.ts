@@ -211,7 +211,7 @@ export async function recordJobLog(sql: Sql, entry: {
   enforcementJson?: string;
 }) {
   await ensureJobLogTable(sql);
-  // سياسة الاحتفاظ (بقرار المالكة في المراجعة قبل النشر): تسعون يوماً — تنظيف
+  // سياسة الاحتفاظ (بقرار معتمد في المراجعة قبل النشر): تسعون يوماً — تنظيف
   // انتهازي عند كل إدراج يمنع النمو غير المحدود، والقياس التشغيلي لا يحتاج أقدم.
   await sql`DELETE FROM job_cost_log WHERE executed_at < now() - interval '90 days'`;
   await sql`

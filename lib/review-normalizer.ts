@@ -142,12 +142,12 @@ export function normalizeReviewResult(review: ReviewResult): ReviewResult {
       approved,
       findings: review.findings
     });
-    // ★ (بقرار المالكة — إصلاح انقلاب الأحمر إلى الأخضر عند إعادة الفتح): قرار
+    // ★ (بقرار معتمد — إصلاح انقلاب الأحمر إلى الأخضر عند إعادة الفتح): قرار
     // النشر الأصلي بُني أيضاً على أسباب حوكمة المصادر واكتمال الإثبات («منع
     // الجاهزية» لغير المثبت) — إعادة البناء هنا كانت تسقطها فيخضرّ القرار عند
     // كل فتح. تُعاد الأسباب نفسها من المحفوظ مع النسخة فيثبت الحكم بين الفتحات.
     const completenessVerdict = review.sourceCompleteness?.verdict ?? review.sourceDossier?.completeness;
-    // سبب واحد ملخص بالأعداد (بقرار المالكة) — التفصيل موضعه خريطة الاستناد
+    // سبب واحد ملخص بالأعداد (بقرار معتمد) — التفصيل موضعه خريطة الاستناد
     const completenessReasons = completenessVerdict && !completenessVerdict.ready
       ? [`غير جاهز للنشر — اكتمال الإثبات: ${describeEvidenceState(completenessVerdict)}`]
       : [];
