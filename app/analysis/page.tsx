@@ -463,7 +463,7 @@ export default function ContentReviewPage() {
   // بحث منسدل لفتح محتوى محفوظ سابقاً وتحميله للمراجعة
   const [savedRecords, setSavedRecords] = useState<StoredContentRecord[]>([]);
   // هل قُرئ السجل من المتصفح بعد؟ — يُحجز مكان حقل البحث أثناء القراءة فلا يقفز
-  // ارتفاع الصندوق من صغير إلى كبير أمام المستخدمة (بقرار معتمد).
+  // ارتفاع الصندوق من صغير إلى كبير أمام المستخدم (بقرار معتمد).
   const [recordsLoaded, setRecordsLoaded] = useState(false);
   const [cameFromRecords, setCameFromRecords] = useState(false);
   const [recordSearch, setRecordSearch] = useState("");
@@ -621,7 +621,7 @@ export default function ContentReviewPage() {
 
   // مهمة التحليل الخلفية — بقرار معتمد: لا يلزم البقاء في الصفحة كي لا يتوقف
   // التحليل ولا تضيع نتيجته. الخادم يسجّل مهمة ويرد فوراً برقمها ويكملها عبر waitUntil
-  // ولو غادرت المستخدمة الصفحة، وعند العودة يُستأنف الاستطلاع تلقائياً بلا فقدان.
+  // ولو غادر المستخدم الصفحة، وعند العودة يُستأنف الاستطلاع تلقائياً بلا فقدان.
   // مفتاح خاص بصفحة المراجعة وحدها — كل صفحة تستأنف مهامها المعلّقة هي فقط،
   // فلا يخطف الاستديو مهمة بدأتها المراجعة ولا العكس
   const PENDING_REVIEW_KEY = "lawyer-media:pending-review:review";
@@ -659,7 +659,7 @@ export default function ContentReviewPage() {
     let pending: { jobId?: string; at?: number; contentId?: string; title?: string; body?: string; contentType?: ContentKind; contentTypeLabel?: string; channel?: string; audience?: string; purpose?: string; specialty?: string; charLimit?: number | null; adCta?: string; adStyle?: string; scriptDuration?: string; scriptStyle?: string; articleLength?: string } | null = null;
     try { pending = JSON.parse(raw); } catch { /* قيمة تالفة */ }
     if (!pending?.jobId) {
-      // سجل مُسبق بلا رقم مهمة: خرجت المستخدمة قبل وصول الرد (الجوال يجمّد التنفيذ
+      // سجل مُسبق بلا رقم مهمة: خرج المستخدم قبل وصول الرد (الجوال يجمّد التنفيذ
       // لحظة المغادرة) — النص أثمن ما فيه فيُستعاد بدل أن يُرمى (ثغرة مرصودة
       // معالجتها معتمدة: الخروج وقت التحليل كان يُضيع المحتوى). يبقى السجل حتى تكتمل
       // مراجعة لاحقة فعلاً، ويسقط بعد يوم كامل حفاظاً على «النموذج النظيف».
@@ -688,7 +688,7 @@ export default function ContentReviewPage() {
       return;
     }
     // استعادة كاملة ومتماسكة لسياق المهمة المعلّقة نفسها — لا يكفي عرض نتيجتها فوق أياً
-    // كان النص المعروض حالياً (قد يكون نصاً آخر غير مرتبط كتبته المستخدمة لتوّها)، فتظهر
+    // كان النص المعروض حالياً (قد يكون نصاً آخر غير مرتبط كتبه المستخدم لتوّه)، فتظهر
     // نتيجة تحليل لا تطابق النص المعروض. الاستئناف يُبدّل العرض بالكامل لسياق تلك المهمة.
     const requestId = ++reviewRequestIdRef.current;
     setText(pending.body ?? "");
@@ -2141,7 +2141,7 @@ export default function ContentReviewPage() {
         ) : null}
         {/* ★ خريطة الادعاء–المصدر من ملف مصادر النسخة (قاعدة المحرك الواحد): لكل ادعاء
             حالته — مثبت بمقطعه ومصدره، أو غير قابل للجزم، أو محكوم بالمادة (١٠)، أو عام
-            مشروع. المرجع الوحيد لما استند إليه المحتوى. لا قائمة مطوية فارغاً. */}
+            مشروع. المرجع الوحيد لما استند إليه المحتوى. لا قائمة مطوية فارغة. */}
         {savedDossier?.claims?.length ? (
           <details className="mt-3 w-full max-w-full overflow-hidden rounded-xl border border-line bg-white p-4">
             <summary className="cursor-pointer text-sm font-semibold text-palm">
@@ -2239,7 +2239,7 @@ export default function ContentReviewPage() {
         ) : null}
         {/* ★ بقرار معتمد: مصادر التحقق الحي تُعرض ولا تُرمى — مميزة بوضوح عن
             المصادر المعتمدة أعلاه: هذه عُثر عليها أثناء تدقيق إحالات النص (تحقُّق)،
-            لا مصادر استند إليها الإنشاء (اعتماد). لا قائمة مطوية فارغاً: لا مصادر ⇒ لا يظهر. */}
+            لا مصادر استند إليها الإنشاء (اعتماد). لا قائمة مطوية فارغة: لا مصادر ⇐ لا تظهر. */}
         {review?.verifiedWebSources?.length ? (
           <details className="mt-3 w-full max-w-full overflow-hidden rounded-xl border border-line bg-white p-4" open>
             <summary className="cursor-pointer text-sm font-semibold text-info">

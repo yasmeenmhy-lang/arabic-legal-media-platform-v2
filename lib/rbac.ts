@@ -35,7 +35,7 @@ export const rbacRoles = [
     permissions: rolePermissions.LAWYER
   },
   {
-    name: "الأدمن",
+    name: "مدير المنصة",
     description: "إدارة الإعدادات والمصادر والصلاحيات",
     permissions: rolePermissions.ADMIN
   },
@@ -60,7 +60,7 @@ export function assertPermission(role: RoleName, permission: string) {
 export const demoSession = {
   user: {
     id: "demo-lawyer",
-    name: "ياسمين",
+    name: "حساب تجريبي",
     role: "LAWYER" as RoleName
   }
 };

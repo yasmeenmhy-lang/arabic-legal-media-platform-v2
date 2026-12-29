@@ -44,7 +44,7 @@ export default function LoginPage() {
             href="/content-center"
             className="block w-full rounded bg-palm px-4 py-2.5 text-center font-normal text-white transition hover:bg-palmDark focus-ring"
           >
-            دخول بالحساب الافتراضي — ياسمين
+            دخول بالحساب التجريبي
           </Link>
         )}
 

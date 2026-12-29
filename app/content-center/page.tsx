@@ -84,8 +84,8 @@ import { riskDisplayLabel, hasNoRisks, type ContentKind, type ReviewResult, type
 // تسميات محركات المرئيات — تُستخدم عند حفظ المرئيات مع المحتوى في السجل
 const VISUAL_ENGINE_LABELS: Record<string, string> = {
   infographic: "إنفوغراف", chart: "رسم بياني", mindmap: "خريطة ذهنية",
-  image: "صورة بالذكاء الاصطناعي", quote_card: "بطاقة اقتباس", carousel: "كاروسيل",
-  storyboard: "ستوري بورد", motion_script: "مخطط موشن جرافيك",
+  image: "صورة بالذكاء الاصطناعي", quote_card: "بطاقة اقتباس", carousel: "شرائح متتابعة",
+  storyboard: "لوحة المشاهد", motion_script: "مخطط رسوم متحركة",
 };
 
 // أنواع المرئيات موسومة «قريبًا» بقرار معتمد (جودتها تحتاج عملاً أكثر) — تُعرض معطّلة
@@ -195,9 +195,9 @@ const SUPPORTED_VISUAL_OUTPUTS: Partial<Record<ContentKind, VisualOutputsSpec>> 
     options: [
       { key: "scene_summary", label: "ملخص بصري للمشاهد", engine: "infographic" },
       { key: "video_cover", label: "صورة غلاف للفيديو", engine: "image", premium: true },
-      { key: "storyboard", label: "ستوري بورد", engine: "storyboard" },
+      { key: "storyboard", label: "لوحة المشاهد", engine: "storyboard" },
       { key: "scene_cards", label: "بطاقات مشاهد", engine: "carousel" },
-      { key: "motion_graphics", label: "موشن جرافيك", hint: "مخطط لقطات", engine: "motion_script" },
+      { key: "motion_graphics", label: "رسوم متحركة", hint: "مخطط لقطات", engine: "motion_script" },
     ],
   },
   article: {
@@ -208,7 +208,7 @@ const SUPPORTED_VISUAL_OUTPUTS: Partial<Record<ContentKind, VisualOutputsSpec>> 
       { key: "concept_map", label: "خريطة مفاهيم", engine: "mindmap" },
       { key: "numbers_chart", label: "رسم بياني", hint: "إذا وجدت أرقام", engine: "chart" },
       { key: "quote_card", label: "بطاقة اقتباس", engine: "quote_card" },
-      { key: "carousel", label: "كاروسيل", engine: "carousel" },
+      { key: "carousel", label: "شرائح متتابعة", engine: "carousel" },
     ],
   },
   post: {
@@ -218,7 +218,7 @@ const SUPPORTED_VISUAL_OUTPUTS: Partial<Record<ContentKind, VisualOutputsSpec>> 
       { key: "simple_infographic", label: "إنفوجرافيك مبسط", engine: "infographic" },
       { key: "cover_image", label: "صورة غلاف", engine: "image", premium: true },
       { key: "awareness_card", label: "بطاقة توعوية", engine: "quote_card" },
-      { key: "short_carousel", label: "كاروسيل قصير", engine: "carousel" },
+      { key: "short_carousel", label: "شرائح متتابعة قصيرة", engine: "carousel" },
     ],
   },
   // «محتوى بصري»: المرئي هو المنتج — الدليل الخلاق الكامل لترجمة النص المقترح،
@@ -232,9 +232,9 @@ const SUPPORTED_VISUAL_OUTPUTS: Partial<Record<ContentKind, VisualOutputsSpec>> 
       { key: "mindmap", label: "خريطة ذهنية", hint: "شبكة إشعاعية", engine: "mindmap" },
       { key: "image", label: "صورة", hint: "بالذكاء الاصطناعي", engine: "image", premium: true },
       { key: "quote_card", label: "بطاقة اقتباس", engine: "quote_card" },
-      { key: "carousel", label: "كاروسيل", engine: "carousel" },
-      { key: "storyboard", label: "ستوري بورد", engine: "storyboard" },
-      { key: "motion_graphics", label: "موشن جرافيك", hint: "مخطط لقطات", engine: "motion_script" },
+      { key: "carousel", label: "شرائح متتابعة", engine: "carousel" },
+      { key: "storyboard", label: "لوحة المشاهد", engine: "storyboard" },
+      { key: "motion_graphics", label: "رسوم متحركة", hint: "مخطط لقطات", engine: "motion_script" },
     ],
   },
 };
@@ -1335,7 +1335,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
 
   // مهمة التحليل الخلفية — بقرار معتمد: لا يلزم البقاء في الصفحة كي لا يتوقف
   // التحليل ولا تضيع نتيجته. نفس أسلوب مهام الإنشاء الخلفية تماماً: الخادم يسجّل مهمة
-  // ويرد فوراً برقمها، ويكمل التحليل عبر waitUntil ولو غادرت المستخدمة الصفحة أو
+  // ويرد فوراً برقمها، ويكمل التحليل عبر waitUntil ولو غادر المستخدم الصفحة أو
   // أغلقت المتصفح؛ وعند العودة يُستأنف الاستطلاع تلقائياً وتظهر النتيجة بلا فقدان.
   // مفتاح خاص بالاستديو وحده — كل صفحة تستأنف مهامها المعلّقة هي فقط: مهمة بدأتها
   // صفحة المراجعة لا يخطفها الاستديو فيغطي نتائج محفوظة بشاشة «المحرك يعمل»

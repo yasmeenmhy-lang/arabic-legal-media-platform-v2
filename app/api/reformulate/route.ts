@@ -55,7 +55,7 @@ const schema = z.object({
   refreshSources: z.boolean().optional()
 });
 
-// إكمال تلقائي: إن قُطعت الصياغة لبلوغ سقف التوكنز تُطلب متابعتها من حيث توقفت
+// إكمال تلقائي: إن قُطعت الصياغة لبلوغ سقف الرموز تُطلب متابعتها من حيث توقفت
 // دون تكرار، ثم تُدمج — فلا تُعرض صياغة مقترحة ناقصة أبداً مهما طالت.
 async function callModel(apiKey: string, systemPrompt: string, userPrompt: string): Promise<string> {
   const messages: { role: "user" | "assistant"; content: string }[] = [{ role: "user", content: userPrompt }];
@@ -182,7 +182,7 @@ async function runReformulation(data: z.infer<typeof schema>, apiKey: string): P
     });
     if (intent) {
       // حلقة البحث المحكومة (الدفعة ب): توقف فور الإثبات، توسيع مبرر عند الحاجة
-      // فقط بأثر مسجل، ثم التثبيت بالفتح الفعلي — النطاق الحكومي يجب لا كافٍ
+      // فقط بأثر مسجل، ثم التثبيت بالفتح الفعلي — النطاق الحكومي لازمٌ لا كافٍ
       const research = intent.claims.some((c) => c.needsProof) ? await researchClaimsWithExpansion(intent) : null;
       activeDossier = buildDossier(intent, research?.findings ?? [], isSaudiOfficialUrl);
       if (research?.trace?.length) activeDossier = { ...activeDossier, researchTrace: research.trace };

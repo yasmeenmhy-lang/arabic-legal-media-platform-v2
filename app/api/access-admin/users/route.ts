@@ -16,7 +16,7 @@ import {
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// حماية خادمية مزدوجة: middleware يمنع غير الأدمن، وهنا تحقق ثانٍ مستقل — لا يكفي إخفاء الرابط
+// حماية خادمية مزدوجة: middleware يمنع غير المدير، وهنا تحقق ثانٍ مستقل — لا يكفي إخفاء الرابط
 function requireAdmin() {
   if (!isAuthConfigured()) return { error: NextResponse.json({ error: "النظام غير مهيأ" }, { status: 503 }) };
   const session = readSessionFromCookies();
@@ -93,7 +93,7 @@ export async function PATCH(request: Request) {
       case "end-sessions":
         await endAllUserSessions(userId);
         return NextResponse.json({ ok: true, message: "أُنهيت كل جلسات المستخدم." });
-      // التسجيل الذاتي بموافقتها: اعتماد الطلب يفعّل الحساب، ورفضه يحذفه ويحرر الاسم
+      // التسجيل الذاتي بموافقة مدير المنصة: اعتماد الطلب يفعّل الحساب، ورفضه يحذفه ويحرر الاسم
       case "approve":
         await approveUser(userId);
         return NextResponse.json({ ok: true, message: "اعتُمد الحساب — يستطيع صاحبه الدخول الآن برمزه." });

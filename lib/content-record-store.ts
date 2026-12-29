@@ -25,7 +25,7 @@ export function deriveContentTitle(body: string): string {
 
 export const CONTENT_RECORDS_KEY = "lawyer-media:content-records:v2";
 export const ACTIVE_CONTENT_KEY = "lawyer-media:active-content";
-export const DEMO_USER_NAME = "ياسمين";
+export const DEMO_USER_NAME = "حساب تجريبي";
 
 export type ContentAction = {
   id: string;
