@@ -2,7 +2,7 @@ import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
 // نظام الدخول الفردي — بقرار معتمد:
-// - بيانات الأدمن لا تُوضع في الكود أبداً: تُهيّأ عبر متغيرات بيئة آمنة مع تجزئة كلمة المرور (bcrypt)
+// - بيانات المدير لا تُوضع في الكود أبداً: تُهيّأ عبر متغيرات بيئة آمنة مع تجزئة كلمة المرور (bcrypt)
 // - الجلسات موقعة بHMAC-SHA256 بسر AUTH_SECRET — أي عبث بالكوكي يبطلها
 // - الخصوصية: لا يُسجَّل أي نص أو محتوى يكتبه المستخدم؛ فقط اسم المستخدم وأوقات الدخول
 //   والنشاط والصفحة المفتوحة وحالة الجلسة
@@ -44,7 +44,7 @@ function hmacHex(secret: string, data: string): string {
   return createHmac("sha256", secret).update(data).digest("hex");
 }
 
-// صيغة الكوكي: v1|sessionId|role|username-base64|expiresAt|hmac
+// صيغة ملف الجلسة: v1|sessionId|role|username-base64|expiresAt|hmac
 export function signSession(payload: SessionPayload): string {
   const { secret } = authEnv();
   const usernameB64 = Buffer.from(payload.username, "utf8").toString("base64url");

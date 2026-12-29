@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // التسجيل الذاتي — بقرار معتمد: المستخدم يسجل لنفسه (اسم + رمز يختارهما)،
-// والحساب يبقى «بانتظار الموافقة» ولا يستطيع الدخول حتى تعتمده الأدمن من لوحتها.
+// والحساب يبقى «بانتظار الموافقة» ولا يستطيع الدخول حتى تعتمده المدير من لوحتها.
 
 const attempts = new Map<string, { count: number; resetAt: number }>();
 function tooMany(key: string): boolean {

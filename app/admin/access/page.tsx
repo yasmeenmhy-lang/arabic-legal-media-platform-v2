@@ -15,7 +15,7 @@ import { Button, DgaSpinner, PageHeader, Panel, SectionTitle, StatusBadge } from
 import { setSessionUser } from "@/lib/user-scope";
 
 // لوحة إدارة الوصول — للأدمن حصراً (الحماية خادمية في middleware وواجهات API).
-// بيانات الأدمن لا تُوضع في الكود: تُهيّأ عبر متغيرات بيئة مع تجزئة كلمة المرور،
+// بيانات المدير لا تُوضع في الكود: تُهيّأ عبر متغيرات بيئة مع تجزئة كلمة المرور،
 // والمولّد هنا يعمل داخل المتصفح فقط — الرمز لا يغادر الجهاز.
 
 interface MeResponse {
@@ -143,7 +143,7 @@ export default function AdminAccessPage() {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) { flash(data.error ?? "تعذر إنشاء المستخدم.", true); return; }
       // الرمز يُعرض صريحاً هنا مرة واحدة — كان يُمسح من الحقل قبل نسخه فيضيع
-      flash(`أُنشئ المستخدم «${newUsername}» — رمز دخوله: ${newCode} — انسخيه الآن وسلّميه بقناة آمنة؛ لن يُعرض مرة أخرى.`);
+      flash(`أُنشئ المستخدم «${newUsername}» — رمز دخوله: ${newCode} — انسخه الآن وسلّمه بقناة آمنة؛ لن يُعرض مرة أخرى.`);
       setNewUsername("");
       setNewCode("");
       await refresh();
@@ -169,7 +169,7 @@ export default function AdminAccessPage() {
     const code = window.prompt(`رمز جديد للمستخدم «${user.username}» (٨ أحرف فأكثر):`, suggested);
     if (!code) return;
     await userAction(user.id, "set-code", code);
-    flash(`غُيّر رمز «${user.username}» إلى: ${code} — انسخيه الآن وسلّميه بقناة آمنة؛ لن يُعرض مرة أخرى.`);
+    flash(`غُيّر رمز «${user.username}» إلى: ${code} — انسخه الآن وسلّمه بقناة آمنة؛ لن يُعرض مرة أخرى.`);
   }
 
   async function endSessionAction(sessionId: string) {
@@ -185,7 +185,7 @@ export default function AdminAccessPage() {
   }
 
   async function generateHash() {
-    if (setupPassword.length < 10) { flash("اختاري كلمة مرور من ١٠ أحرف على الأقل.", true); return; }
+    if (setupPassword.length < 10) { flash("اختر كلمة مرور من ١٠ أحرف على الأقل.", true); return; }
     setHashing(true);
     try {
       // التجزئة تتم داخل المتصفح — كلمة المرور لا تُرسل لأي جهة
@@ -201,7 +201,7 @@ export default function AdminAccessPage() {
       await navigator.clipboard.writeText(text);
       flash(`نُسخ ${label}.`);
     } catch {
-      flash("تعذر النسخ — انسخيه يدوياً.", true);
+      flash("تعذر النسخ — انسخه يدوياً.", true);
     }
   }
 
@@ -224,7 +224,7 @@ export default function AdminAccessPage() {
     return (
       <div className="mx-auto max-w-lg space-y-4 py-24 text-center">
         <p className="text-base font-semibold text-ink">تعذر تحميل اللوحة</p>
-        <p className="text-sm leading-7 text-ink/60">انقطع الاتصال أو تأخر الخادم — أعيدي المحاولة، وإن تكررت أرسلي لقطة لمسؤول التطوير.</p>
+        <p className="text-sm leading-7 text-ink/60">انقطع الاتصال أو تأخر الخادم — أعد المحاولة، وإن تكررت أرسل لقطة لمسؤول التطوير.</p>
         <Button onClick={() => { setLoading(true); void refresh(); }}>إعادة المحاولة</Button>
       </div>
     );
@@ -264,7 +264,7 @@ export default function AdminAccessPage() {
         <Panel>
           <SectionTitle
             title="تهيئة نظام الدخول — ثلاث خطوات"
-            subtitle="بيانات الأدمن لا تُوضع في الكود: تُضبط في Vercel ← Settings ← Environment Variables، ثم يُعاد النشر."
+            subtitle="بيانات المدير لا تُوضع في الكود: تُضبط في Vercel ← Settings ← Environment Variables، ثم يُعاد النشر."
           />
           <ol className="mt-2 list-decimal space-y-5 pr-5 text-sm leading-7">
             <li>
@@ -282,7 +282,7 @@ export default function AdminAccessPage() {
               </div>
             </li>
             <li>
-              <b>ADMIN_USERNAME</b> — اسم دخولك الذي تختارينه (مثال: yasmeen).
+              <b>ADMIN_USERNAME</b> — اسم دخولك الذي تختاره (مثال: admin).
             </li>
             <li>
               <b>ADMIN_PASSWORD_HASH</b> — تجزئة كلمة مرورك، تولَّد هنا داخل متصفحك ولا تغادر جهازك:
@@ -319,12 +319,12 @@ export default function AdminAccessPage() {
             <Panel>
               <SectionTitle
                 title="الخطوة الأخيرة: قاعدة بيانات المستخدمين"
-                subtitle="حسابك (الأدمن) يعمل من متغيرات البيئة، أما إنشاء مستخدمين وسجل النشاط فيتطلبان قاعدة بيانات."
+                subtitle="حسابك (المدير) يعمل من متغيرات البيئة، أما إنشاء مستخدمين وسجل النشاط فيتطلبان قاعدة بيانات."
               />
               <ol className="list-decimal space-y-2 pr-5 text-sm leading-7">
-                <li>من لوحة Vercel: مشروع lawyer-media-platform ← تبويب <b>Storage</b> ← <b>Create Database</b> ← اختاري <b>Neon (Postgres)</b> — الخطة المجانية تكفي.</li>
-                <li>اربطيها بالمشروع (Connect) — سيُضاف متغير <code dir="ltr">DATABASE_URL</code> تلقائياً.</li>
-                <li>أعيدي النشر (Deployments ← ⋯ ← Redeploy)، ثم حدّثي هذه الصفحة — الجداول تُنشأ تلقائياً.</li>
+                <li>من لوحة Vercel: مشروع lawyer-media-platform ← تبويب <b>Storage</b> ← <b>Create Database</b> ← اختر <b>Neon (Postgres)</b> — الخطة المجانية تكفي.</li>
+                <li>اربطها بالمشروع (Connect) — سيُضاف متغير <code dir="ltr">DATABASE_URL</code> تلقائياً.</li>
+                <li>أعد النشر (Deployments ← ⋯ ← Redeploy)، ثم حدّث هذه الصفحة — الجداول تُنشأ تلقائياً.</li>
               </ol>
             </Panel>
           ) : null}
@@ -332,9 +332,9 @@ export default function AdminAccessPage() {
           <Panel>
             <SectionTitle
               title="المستخدمون"
-              subtitle="المستخدم يسجل طلبه بنفسه من صفحة الدخول وأنتِ تعتمدينه — أو أنشئي الحساب مباشرة من هنا. لا أحد يدخل قبل موافقتك."
+              subtitle="المستخدم يسجل طلبه بنفسه من صفحة الدخول ويُعتمد من هذه اللوحة — أو أنشئ الحساب مباشرة من هنا. لا أحد يدخل قبل موافقتك."
             />
-            {/* طلبات التسجيل الذاتي المعلقة — بانتظار موافقتها */}
+            {/* طلبات التسجيل الذاتي المعلقة — بانتظار موافقة معتمدة */}
             {users.some((u) => u.status === "pending") ? (
               <div className="mb-4 rounded-xl border border-goldSoft bg-goldSoft/40 p-3">
                 <p className="mb-2 text-sm font-semibold text-gold">
@@ -443,7 +443,7 @@ export default function AdminAccessPage() {
               </div>
             ) : (
               <p className="rounded-lg bg-paper p-4 text-sm text-ink/60">
-                {dbReady ? "لا مستخدمون بعد — أنشئي أول حساب من النموذج أعلاه." : "تُعرض القائمة بعد ربط قاعدة البيانات."}
+                {dbReady ? "لا مستخدمون بعد — أنشئ أول حساب من النموذج أعلاه." : "تُعرض القائمة بعد ربط قاعدة البيانات."}
               </p>
             )}
           </Panel>
@@ -475,7 +475,7 @@ export default function AdminAccessPage() {
                         <td className="px-2 py-2.5 text-ink/70" dir="ltr">{session.current_page ?? "—"}</td>
                         <td className="px-2 py-2.5">
                           <StatusBadge tone={session.ended_at ? "neutral" : "good"}>
-                            {session.ended_at ? (session.ended_by === "admin" ? "أنهاها الأدمن" : "منتهية") : "نشطة"}
+                            {session.ended_at ? (session.ended_by === "admin" ? "أنهاها المدير" : "منتهية") : "نشطة"}
                           </StatusBadge>
                         </td>
                         <td className="px-2 py-2.5">
@@ -502,7 +502,7 @@ export default function AdminAccessPage() {
 
           <div className="flex items-center gap-2 rounded-lg border border-line bg-white p-4 text-xs leading-6 text-ink/60">
             <ShieldCheck size={15} className="shrink-0 text-palm" />
-            الحماية خادمية بالكامل: middleware يمنع غير الأدمن من هذه الصفحة وواجهاتها ويعيد توجيهه،
+            الحماية خادمية بالكامل: middleware يمنع غير المدير من هذه الصفحة وواجهاتها ويعيد توجيهه،
             وواجهات API تتحقق مرة ثانية مستقلة — إخفاء الرابط ليس هو الحماية.
           </div>
         </>

@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   const auth = requireAdmin();
   if ("error" in auth) return auth.error;
   if (!isDatabaseConfigured()) {
-    return NextResponse.json({ error: "أضيفي قاعدة البيانات أولاً (Neon) لتفعيل إدارة المستخدمين." }, { status: 503 });
+    return NextResponse.json({ error: "أضف قاعدة البيانات أولاً (Neon) لتفعيل إدارة المستخدمين." }, { status: 503 });
   }
   const body = (await request.json().catch(() => null)) as { username?: string; code?: string } | null;
   const username = (body?.username ?? "").trim();

@@ -21,7 +21,7 @@ import { ledgerDb, deductUsd } from "@/lib/cost-ledger";
 import { completeJob, createJob, failJob, jobsDb, recordJobLog, recordResearchTrace } from "@/lib/content-jobs";
 import { waitUntil } from "@vercel/functions";
 
-// مدة تنفيذ صريحة على فيرسل — إعادة الصياغة دورة ذكاء كاملة (توليد + حكم)
+// مدة تنفيذ صريحة على Vercel — إعادة الصياغة دورة ذكاء كاملة (توليد + حكم)
 // تتجاوز المدة الافتراضية القصيرة فتُقطع في منتصفها بدون هذا التصريح.
 export const maxDuration = 300;
 
@@ -182,7 +182,7 @@ async function runReformulation(data: z.infer<typeof schema>, apiKey: string): P
     });
     if (intent) {
       // حلقة البحث المحكومة (الدفعة ب): توقف فور الإثبات، توسيع مبرر عند الحاجة
-      // فقط بأثر مسجل، ثم التثبيت بالفتح الفعلي — النطاق الحكومي لازم لا كافٍ
+      // فقط بأثر مسجل، ثم التثبيت بالفتح الفعلي — النطاق الحكومي يجب لا كافٍ
       const research = intent.claims.some((c) => c.needsProof) ? await researchClaimsWithExpansion(intent) : null;
       activeDossier = buildDossier(intent, research?.findings ?? [], isSaudiOfficialUrl);
       if (research?.trace?.length) activeDossier = { ...activeDossier, researchTrace: research.trace };

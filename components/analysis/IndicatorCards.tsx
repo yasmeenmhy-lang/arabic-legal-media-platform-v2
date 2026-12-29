@@ -36,7 +36,7 @@ function toneBorder(tone: "good" | "gold" | "warning" | "danger" | "neutral") {
   return "border-warmGrayBorder border-t-warmGray";
 }
 
-// غلاف أكورديون موحّد لكل مؤشر — الملخّص (العنوان + الحالة) ظاهر دائماً،
+// غلاف قائمة مطوية موحّد لكل مؤشر — الملخّص (العنوان + الحالة) ظاهر دائماً،
 // والتفاصيل تُطوى وتُفتح بالنقر. يُفتح تلقائياً عند وجود ما يستدعي الانتباه.
 function IndicatorShell({ id, title, tone, badge, defaultOpen = false, staticSummary = false, children }: {
   id?: string; title: string; tone: "good" | "gold" | "warning" | "danger" | "neutral";

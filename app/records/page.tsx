@@ -76,7 +76,7 @@ function riskBadgeFor(analysis?: { riskLevel?: RiskLevel; riskScoreExplanation?:
   return riskDisplay(level, { noRisks: hasNoRisks(level, parties.length, (analysis?.findings ?? []).length) });
 }
 
-// ── لوحة السجل (سنابشوت) — بطاقات مصغّرة بدرجات هادئة من كود المنصات (أيقونات ناعمة لا مملوءة صارخة) ──
+// ── لوحة السجل (لقطة) — بطاقات مصغّرة بدرجات هادئة من كود المنصات (أيقونات ناعمة لا مملوءة صارخة) ──
 type DashTone = "sa" | "sky" | "success" | "gold" | "lavender" | "rose" | "warn";
 const TONE: Record<DashTone, { card: string; iconBg: string; icon: string; num: string; bar: string; track: string }> = {
   // الأخضر السعودي — بطاقة الإجمالي المميّزة بالوسط
@@ -176,9 +176,9 @@ export default function ContentManagementPage() {
   const [expanded, setExpanded] = useState<string>();
   const [detailsId, setDetailsId] = useState<string>();
   const [filter, setFilter] = useState<"all" | "drafts" | "approved">("all");
-  // فلتر المخاطر (بقرار معتمد: الفلاتر تعمل فعلاً لا شكلاً) — يدور: الكل ← لا يوجد ← منخفض ← متوسط ← مرتفع
+  // مرشّح المخاطر (بقرار معتمد: الفلاتر تعمل فعلاً لا شكلاً) — يدور: الكل ← لا يوجد ← منخفض ← متوسط ← مرتفع
   const [riskFilter, setRiskFilter] = useState<"all" | "safe" | "low" | "medium" | "high">("all");
-  // فلتر الامتثال بالضغط على عموده — يدور: الكل ← ملتزم ← غير ملتزم
+  // مرشّح الامتثال بالضغط على عموده — يدور: الكل ← ملتزم ← غير ملتزم
   const [complianceFilter, setComplianceFilter] = useState<"all" | "ok" | "issues">("all");
   // الترتيب بالضغط على الأعمدة: الرقم (تسلسلي تنازلي/تصاعدي) أو التاريخ (الأحدث/الأقدم تحديثاً)
   const [sortMode, setSortMode] = useState<"serial" | "serialAsc" | "updatedDesc" | "updatedAsc">("serial");
@@ -252,7 +252,7 @@ export default function ContentManagementPage() {
     return records.filter((item) => item.createdAt && new Date(item.createdAt).getTime() >= weekAgo).length;
   }, [records]);
 
-  // سنابشوت أوسع: عدد المُراجَع (له تحليل)، وتوزيع المحتوى حسب النوع وحسب القناة
+  // لقطة أوسع: عدد المُراجَع (له تحليل)، وتوزيع المحتوى حسب النوع وحسب القناة
   const snapshot = useMemo(() => {
     const cur = (r: StoredContentRecord) => r.versions.find((v) => v.version === r.currentVersion) ?? r.versions.at(-1);
     const reviewed = records.filter((r) => cur(r)?.analysis).length;
@@ -658,7 +658,7 @@ export default function ContentManagementPage() {
           </button>
         ))}
         <span className="my-1 w-px shrink-0 bg-line" aria-hidden="true" />
-        {/* فلاتر وترتيب فعلية — أزرار دوارة تعمل على الجوال والحاسب (بقرار معتمد) */}
+        {/* مرشّحات وترتيب فعلية — أزرار دوارة تعمل على الجوال والحاسب (بقرار معتمد) */}
         <button type="button" onClick={() => setRiskFilter((v) => v === "all" ? "safe" : v === "safe" ? "low" : v === "low" ? "medium" : v === "medium" ? "high" : "all")}
           aria-pressed={riskFilter !== "all"}
           className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium transition focus-ring ${riskFilter !== "all" ? "bg-mint text-palm" : "text-ink/70 hover:bg-paper hover:text-ink"}`}>
@@ -681,7 +681,7 @@ export default function ContentManagementPage() {
 
       {filteredRecords.length === 0 ? empty : (
         <>
-          {/* ── موبايل: أكورديون DGA (< md) ── */}
+          {/* ── جوال: قائمة مطوية DGA (< md) ── */}
           <div className="records-mobile-list md:hidden">
             {filteredRecords.map((record, index) => {
               const current = record.versions.find((v) => v.version === record.currentVersion);
@@ -777,7 +777,7 @@ export default function ContentManagementPage() {
             <table className="records-table w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-line bg-paper text-right text-xs text-inkTertiary">
-                  {/* جدول ذكي (بقرار معتمد): كل عمود يفلتر أو يرتب بالضغط عليه */}
+                  {/* جدول ذكي (بقرار معتمد): كل عمود يرشّح أو يرتب بالضغط عليه */}
                   <th className="px-4 py-3 font-semibold w-10">
                     <button type="button" onClick={() => setSortMode((v) => v === "serialAsc" ? "serial" : "serialAsc")}
                       className="inline-flex items-center gap-0.5 focus-ring" title="ترتيب بالرقم">

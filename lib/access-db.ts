@@ -11,7 +11,7 @@ export interface AccessUser {
   username: string;
   role: "admin" | "user";
   is_active: boolean;
-  // بقرارها: التسجيل الذاتي متاح لكن الدخول لا يعمل إلا بعد موافقتها — pending حتى تعتمد
+  // بقرار معتمد: التسجيل الذاتي متاح لكن الدخول لا يعمل إلا بعد موافقة معتمدة — pending حتى تعتمد
   status: "active" | "pending";
   // بريد التواصل لتأكيد هوية طالب التسجيل قبل الموافقة — بيانات حساب لا سجل نشاط
   email: string | null;
@@ -71,7 +71,7 @@ export async function ensureAccessTables() {
     ended_by TEXT
   )`;
   await q`CREATE INDEX IF NOT EXISTS access_sessions_user_idx ON access_sessions (user_id, created_at DESC)`;
-  // التسجيل الذاتي بموافقة الأدمن: عمود الحالة يُضاف للجداول القائمة دون مساس ببياناتها
+  // التسجيل الذاتي بموافقة المدير: عمود الحالة يُضاف للجداول القائمة دون مساس ببياناتها
   await q`ALTER TABLE access_users ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'active'`;
   await q`ALTER TABLE access_users ADD COLUMN IF NOT EXISTS email TEXT`;
   tablesReady = true;
@@ -152,7 +152,7 @@ export async function createSessionRow(input: { id: string; userId: string; user
 }
 
 // نبض النشاط: يحدّث آخر نشاط والصفحة المفتوحة فقط — يعيد false إن كانت الجلسة منتهية أو المستخدم معطلاً
-// جلسة الأدمن (user_id = 'admin-env') من متغيرات البيئة لا صف لها في access_users — تُقبل بذاتها
+// جلسة المدير (user_id = 'admin-env') من متغيرات البيئة لا صف لها في access_users — تُقبل بذاتها
 export async function touchSession(sessionId: string, page: string): Promise<boolean> {
   await ensureAccessTables();
   const rows = await sql()`

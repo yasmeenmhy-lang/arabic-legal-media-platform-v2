@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export default function AccountPage() {
   return (
     <>
-      <PageHeader title="إعدادات الحساب" description="غيّري رمز دخولك متى شئتِ — يلزم معرفة الرمز الحالي." />
+      <PageHeader title="إعدادات الحساب" description="غيّر رمز دخولك متى شئت — يلزم معرفة الرمز الحالي." />
       <Panel className="mx-auto max-w-lg">
         <ChangePasswordForm />
       </Panel>

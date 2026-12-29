@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import type { ReviewFinding } from "@/lib/types";
 
-// كل ملاحظة أكورديون: العنوان ملخّص ظاهر، وتُفتح بالنقر لعرض السبب والمرجع.
+// كل ملاحظة قائمة مطوية: العنوان ملخّص ظاهر، وتُفتح بالنقر لعرض السبب والمرجع.
 // لا أولويات ولا درجات بين الملاحظات — كلها واجبة المعالجة بالتساوي.
 function FindingItem({ finding, index }: { finding: ReviewFinding; index: number }) {
   const [open, setOpen] = useState(false);

@@ -241,7 +241,7 @@ export function importContentRecords(payload: unknown): { added: number; updated
   return { added, updated, skipped };
 }
 
-// ★ ضغط التخزين المحلي (بقرار معتمد — سجل الجوال أصغر من اللابتوب لنفس الحساب):
+// ★ ضغط التخزين المحلي (بقرار معتمد — سجل الجوال أصغر من الحاسب المحمول لنفس الحساب):
 // ذاكرة سفاري على الجوال ضيقة فكان الملاذ الأخير يسقط السجلات الأقدم محلياً،
 // فيختلف العدد والترقيم بين الأجهزة. النص العربي ينضغط لثلث حجمه أو أقل، فيتسع
 // الجوال للسجل كاملاً وتتطابق الأعداد والأرقام. التوافق محفوظ: القراءة تفهم
@@ -266,7 +266,7 @@ function writeRecords(key: string, records: StoredContentRecord[]) {
   window.localStorage.setItem(key, encodeRecordsPayload(records));
 }
 
-// بقرارها: كل حساب يرى سجلاته فقط — المفتاح معزول باسم الحساب الداخل، مع تبنّي بيانات ما قبل العزل مرة واحدة
+// بقرار معتمد: كل حساب يرى سجلاته فقط — المفتاح معزول باسم الحساب الداخل، مع تبنّي بيانات ما قبل العزل مرة واحدة
 export function loadContentRecords(): StoredContentRecord[] {
   if (typeof window === "undefined") return [];
   try {

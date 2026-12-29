@@ -221,7 +221,7 @@ const SUPPORTED_VISUAL_OUTPUTS: Partial<Record<ContentKind, VisualOutputsSpec>> 
       { key: "short_carousel", label: "كاروسيل قصير", engine: "carousel" },
     ],
   },
-  // «محتوى بصري»: المرئي هو المنتج — الكتالوج الخلاق الكامل لترجمة النص المقترح،
+  // «محتوى بصري»: المرئي هو المنتج — الدليل الخلاق الكامل لترجمة النص المقترح،
   // المتاح يعمل فوراً والقادم موسوم «قريبًا» حتى تُبنى مراحله بقرار معتمد
   visual_content: {
     title: "ترجمة المحتوى بصرياً — تحويل النص المقترح إلى مرئي",
@@ -848,7 +848,7 @@ export default function ContentStudioPage() {
     setWantSource(false);
   }, [kind]);
 
-  // بقرارها: المصادر تتبع التخصص ونوع المحتوى — مصدر لم يعد متاحاً يُلغى اختياره تلقائياً
+  // بقرار معتمد: المصادر تتبع التخصص ونوع المحتوى — مصدر لم يعد متاحاً يُلغى اختياره تلقائياً
   useEffect(() => {
     const typeLabel = kind ? contentKindLabels[kind] : "";
     if (source && !isSourceVisible(source, specialty)) {
@@ -912,14 +912,14 @@ export default function ContentStudioPage() {
     ((providerInfo.openai && providerInfo.openaiVerified) || (!providerInfo.openai && providerInfo.gemini))
   );
 
-  // الكونسبت بقرار معتمد: فتح تبويب الاستوديو من القائمة = صفحة جديدة نظيفة
+  // الفكرة بقرار معتمد: فتح تبويب الاستوديو من القائمة = صفحة جديدة نظيفة
   // دائماً؛ أما «العودة من التحليل التفصيلي» (results=1) فهي وحدها تعيد فتح نتائج
   // النص نفسه — التنقل داخل الدورة لا يضيع المعلومات، وبدء عمل جديد لا يُفرض عليه قديم.
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("results") !== "1") return;
     const selection = getActiveContentSelection();
     if (!selection) return;
-    // العودة تفتح المحتوى النشط نفسه حصراً — لا يُستبدل بمحتوى آخر أبداً (بقرارها:
+    // العودة تفتح المحتوى النشط نفسه حصراً — لا يُستبدل بمحتوى آخر أبداً (بقرار معتمد:
     // «العودة = نفس النص»). إن كان بلا تحليل يُفتح نصه وسياقه بلا نتائج ليُحلَّل.
     const record = loadContentRecords().find((item) => item.id === selection.contentId);
     const version = record?.versions.find((item) => item.version === selection.version);
@@ -1049,7 +1049,7 @@ export default function ContentStudioPage() {
 
   // ── Generate content ──
 
-  // مفتاح المهمة الخلفية المعلّقة — بقرارها: الإنشاء يستمر في الخادم ولو غادر المستخدم الصفحة،
+  // مفتاح المهمة الخلفية المعلّقة — بقرار معتمد: الإنشاء يستمر في الخادم ولو غادر المستخدم الصفحة،
   // وعند العودة يُستأنف تتبع المهمة تلقائياً وتُعرض النتيجة.
   const PENDING_GENERATION_KEY = "lawyer-media:pending-generation";
 
@@ -1217,7 +1217,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
   }
 
   async function generateContent() {
-    // القناة اختيارية بقرارها — الإلزامي: النوع والجمهور والهدف والتخصص فقط.
+    // القناة اختيارية بقرار معتمد — الإلزامي: النوع والجمهور والهدف والتخصص فقط.
     // عند نقص حقل إلزامي: تمرير لأول حقل ناقص وتمييزه بدل التعطيل الصامت.
     const missing = !kind ? "kind" : !audience ? "audience" : !purpose ? "purpose" : !specialty ? "specialty" : "";
     if (missing) {
@@ -1263,7 +1263,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           specialty: specialty || undefined,
           source: sourceLabel,
           topic: topic.trim(),
-          // بقرارها: أُلغي حد الأحرف التلقائي للقناة — يُرسل فقط ما يحدده المستخدم يدوياً
+          // بقرار معتمد: أُلغي حد الأحرف التلقائي للقناة — يُرسل فقط ما يحدده المستخدم يدوياً
           charLimit: charLimit ?? undefined,
           // إعدادات النوع تُرسل ليُبنى النص بمقاييس نوعه — السياق إطار للمحتوى لا تسمية
           scriptDuration: kind === "script" ? (scriptDuration || undefined) : undefined,
@@ -2697,7 +2697,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           title="إطار المحتوى"
         />
 
-        {/* بقرار معتمد: السياق أكورديون يُطوى تلقائياً عند عرض النتائج (نص مُنشأ
+        {/* بقرار معتمد: السياق قائمة مطوية يُطوى تلقائياً عند عرض النتائج (نص مُنشأ
             أو مراجعة جاهزة) فلا يشغل مساحة فوق المحتوى — ويبقى مفتوحاً أثناء الإدخال */}
         <details open={!review && !generatedText} className="group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-line bg-paper px-4 py-3 text-sm font-semibold text-ink focus-ring">
@@ -3006,7 +3006,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
                 <div className="flex flex-wrap gap-2">
                   {[
                     { key: "1:1", label: "مربع ١:١", hint: "منشورات" },
-                    { key: "16:9", label: "أفقي ١٦:٩", hint: "بانرات" },
+                    { key: "16:9", label: "أفقي ١٦:٩", hint: "لافتات" },
                     { key: "9:16", label: "عمودي ٩:١٦", hint: "قصص" },
                     { key: "4:5", label: "٤:٥", hint: "إنستغرام" },
                   ].map((d) => (
@@ -3409,7 +3409,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           </div>
         </div>
 
-        {/* Specialty — إجباري بقرارها: حقل خامس ظاهر دائماً ضمن السياق */}
+        {/* Specialty — إجباري بقرار معتمد: حقل خامس ظاهر دائماً ضمن السياق */}
         <div ref={specialtyFieldRef} className={`mb-4 rounded-xl transition-all ${frameStep === 4 ? "" : "hidden"} ${missingField === "specialty" ? "bg-warningSoft/60 p-3 ring-2 ring-amber-400" : ""}`}>
           <FieldLabel label="التخصص" required />
           <MobileSelect value={specialty} onChange={setSpecialty} placeholder="اختر التخصص" options={specialties.map((s) => ({ value: s, label: s }))} />
@@ -3446,7 +3446,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           </button>
 
           <div className={`overflow-hidden transition-all duration-300 ${advancedIsOpen ? "mt-3 max-h-[1600px] opacity-100" : "max-h-0 opacity-0"}`}>
-        {/* Channel — اختيارية بقرارها: بلا قناة يُكتب النص بصيغة عامة صالحة لأي منصة.
+        {/* Channel — اختيارية بقرار معتمد: بلا قناة يُكتب النص بصيغة عامة صالحة لأي منصة.
             شعارات القنوات الملونة ظاهرة دائماً على كل أحجام الشاشات — بلا قائمة منسدلة بديلة. */}
         <div className="mb-1">
           <FieldLabel label="القناة" optional />
@@ -4920,7 +4920,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           </Panel>
           </div>
 
-          {/* الريل الأيسر — الحاسب فقط (lg+): ملخّص ثابت للتوصية والمؤشرات بجانب المحتوى.
+          {/* الشريط الجانبي الأيسر — الحاسب فقط (lg+): ملخّص ثابت للتوصية والمؤشرات بجانب المحتوى.
               إضافة لا حذف؛ التفاصيل الكاملة تبقى في المنتصف، والجوال لا يظهر هذا الريل. */}
           <aside className="hidden space-y-4 lg:sticky lg:top-20 lg:block">
             <Panel className={`border-t-4 shadow-md ${

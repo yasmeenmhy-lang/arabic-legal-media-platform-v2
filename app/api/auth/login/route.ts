@@ -50,14 +50,14 @@ export async function POST(request: Request) {
   const env = authEnv();
   const expiresAt = Date.now() + SESSION_MAX_AGE_SECONDS * 1000;
 
-  // مسار الأدمن: بيانات من متغيرات البيئة حصراً — لا وجود لها في الكود أو قاعدة البيانات
+  // مسار المدير: بيانات من متغيرات البيئة حصراً — لا وجود لها في الكود أو قاعدة البيانات
   if (username === env.adminUsername) {
     const ok = await bcrypt.compare(code, env.adminPasswordHash).catch(() => false);
     if (!ok) return NextResponse.json({ error: "اسم المستخدم أو رمز الدخول غير صحيح." }, { status: 401 });
 
     let sessionId = `${ENV_ADMIN_SESSION_PREFIX}${newSessionId()}`;
     if (isDatabaseConfigured()) {
-      // مع قاعدة البيانات: جلسة الأدمن تُسجَّل كغيرها ليكتمل سجل النشاط
+      // مع قاعدة البيانات: جلسة المدير تُسجَّل كغيرها ليكتمل سجل النشاط
       sessionId = newSessionId();
       try {
         await createSessionRow({ id: sessionId, userId: "admin-env", username, page: "/login" });

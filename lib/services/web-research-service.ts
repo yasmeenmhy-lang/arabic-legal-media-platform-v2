@@ -120,7 +120,7 @@ ${SOURCE_GOVERNANCE}
 - لا تكتب المحتوى النهائي ولا تحلّل — فقط اجمع الوقائع الموثقة بمصادرها.`;
 }
 
-// يستخرج المصادر (عنوان + رابط) من كتل نتائج البحث في رد كلود
+// يستخرج المصادر (عنوان + رابط) من كتل نتائج البحث في رد النموذج
 function extractSources(content: unknown[]): { title: string; url: string }[] {
   const seen = new Set<string>();
   const out: { title: string; url: string }[] = [];
@@ -139,7 +139,7 @@ function extractSources(content: unknown[]): { title: string; url: string }[] {
   return out;
 }
 
-// يجمع كل النص الظاهر من رد كلود (التقرير الموجز)
+// يجمع كل النص الظاهر من رد النموذج (التقرير الموجز)
 function extractText(content: unknown[]): string {
   return content
     .filter((b) => (b as { type?: string }).type === "text")

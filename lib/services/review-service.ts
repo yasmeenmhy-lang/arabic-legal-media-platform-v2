@@ -273,7 +273,7 @@ export async function buildReviewResult(
         unsupportedDetails: article10ViolationsWithProof(text, provenExcerpts(context.sourceDossier)).map((v) => v.split(":")[0].trim()),
       })
     : undefined;
-  // (بقرار معتمد — «ماهذا»): سبب واحد ملخص بالأعداد لا سبب مكرر لكل ادعاء —
+  // (بقرار معتمد — بعد ملاحظة تكرار الأسباب): سبب واحد ملخص بالأعداد لا سبب مكرر لكل ادعاء —
   // التفصيل ادعاءً ادعاءً موضعه خريطة الاستناد، وقرار النشر يقرأ بجملة واحدة
   const completenessReasons = completenessVerdict && !completenessVerdict.ready
     ? [`غير جاهز للنشر — اكتمال الإثبات: ${describeEvidenceState(completenessVerdict)}`]

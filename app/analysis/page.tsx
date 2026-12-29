@@ -1127,11 +1127,11 @@ export default function ContentReviewPage() {
   }
 
   function clearContentInput() {
-    // بأمر المستخدمة: «مسح المحتوى» يمسح صندوق النص فقط — النتيجة والحقول والسجل تبقى كما هي.
-    // يفتح وضع التعديل (مع لقطة تراجع) حتى تكتبي نصاً جديداً وتعيدي التحليل مباشرة.
+    // بقرار معتمد: «مسح المحتوى» يمسح صندوق النص فقط — النتيجة والحقول والسجل تبقى كما هي.
+    // يفتح وضع التعديل (مع لقطة تراجع) حتى يُكتب نص جديد ويُعاد التحليل مباشرة.
     enterEditingIfNeeded();
     setText("");
-    setMessage("تم مسح صندوق النص فقط. النتيجة الحالية تبقى ظاهرة حتى تعيدي التحليل بعد كتابة النص الجديد.");
+    setMessage("تم مسح صندوق النص فقط. النتيجة الحالية تبقى ظاهرة حتى تعيد التحليل بعد كتابة النص الجديد.");
   }
 
   // متابعة مهمة الصياغة الخلفية (كمسار الإنشاء): طلب قصير ثم استطلاع، فلا ينقطع
@@ -1521,7 +1521,7 @@ export default function ContentReviewPage() {
               }`}
             />
             )}
-            {/* الإرشاد المباشر داخل الأوكورديون نفسه (بقرار معتمد) — لا صندوق منفصل تحته */}
+            {/* الإرشاد المباشر داخل القائمة المطوية نفسه (بقرار معتمد) — لا صندوق منفصل تحته */}
             <div className="mt-3">
               <InlineContentGuidance review={review} draftText={text} loading={loading} />
             </div>
@@ -1692,7 +1692,7 @@ export default function ContentReviewPage() {
                 <div className="flex flex-wrap gap-2">
                   {[
                     { key: "1:1", label: "مربع ١:١", hint: "منشورات" },
-                    { key: "16:9", label: "أفقي ١٦:٩", hint: "بانرات" },
+                    { key: "16:9", label: "أفقي ١٦:٩", hint: "لافتات" },
                     { key: "9:16", label: "عمودي ٩:١٦", hint: "قصص" },
                     { key: "4:5", label: "٤:٥", hint: "إنستغرام" },
                   ].map((d) => (
@@ -2141,7 +2141,7 @@ export default function ContentReviewPage() {
         ) : null}
         {/* ★ خريطة الادعاء–المصدر من ملف مصادر النسخة (قاعدة المحرك الواحد): لكل ادعاء
             حالته — مثبت بمقطعه ومصدره، أو غير قابل للجزم، أو محكوم بالمادة (١٠)، أو عام
-            مشروع. المرجع الوحيد لما استند إليه المحتوى. لا أكورديون فارغاً. */}
+            مشروع. المرجع الوحيد لما استند إليه المحتوى. لا قائمة مطوية فارغاً. */}
         {savedDossier?.claims?.length ? (
           <details className="mt-3 w-full max-w-full overflow-hidden rounded-xl border border-line bg-white p-4">
             <summary className="cursor-pointer text-sm font-semibold text-palm">
@@ -2239,7 +2239,7 @@ export default function ContentReviewPage() {
         ) : null}
         {/* ★ بقرار معتمد: مصادر التحقق الحي تُعرض ولا تُرمى — مميزة بوضوح عن
             المصادر المعتمدة أعلاه: هذه عُثر عليها أثناء تدقيق إحالات النص (تحقُّق)،
-            لا مصادر استند إليها الإنشاء (اعتماد). لا أكورديون فارغاً: لا مصادر ⇒ لا يظهر. */}
+            لا مصادر استند إليها الإنشاء (اعتماد). لا قائمة مطوية فارغاً: لا مصادر ⇒ لا يظهر. */}
         {review?.verifiedWebSources?.length ? (
           <details className="mt-3 w-full max-w-full overflow-hidden rounded-xl border border-line bg-white p-4" open>
             <summary className="cursor-pointer text-sm font-semibold text-info">

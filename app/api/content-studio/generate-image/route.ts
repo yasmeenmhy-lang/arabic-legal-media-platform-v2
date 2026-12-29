@@ -693,7 +693,7 @@ function cardsDataPrompt(desc: string, kind: "carousel" | "storyboard" | "motion
 }
 
 // بطاقة الاقتباس — لغة هوية بصرية بمستوى استوديو (مرجعية معتمدة):
-// عالم لوني واحد ملتزم (أخضر غابي داكن متدرج + ذهبي وحيد)، موتيف حلقات متحدة
+// عالم لوني واحد ملتزم (أخضر غابي داكن متدرج + ذهبي وحيد)، عنصر بصري متكرر حلقات متحدة
 // المركز ينزف خارج اللوحة، شرارة ذهبية، واقتباس أبيض ضخم هو بطل التصميم.
 const DK_BG1 = "#FCFCFD", DK_BG2 = "#F7FDF9", DK_LINE = "#DFF6E7"; // Gray-25 → SA-25، خطوط SA-100
 const DK_TEXT = "#0D121C", DK_MINT = "#4D5761", DK_GOLD = "#B87B02", DK_GOLD_DEEP = "#DBA102";
@@ -701,7 +701,7 @@ const DK_TEXT = "#0D121C", DK_MINT = "#4D5761", DK_GOLD = "#B87B02", DK_GOLD_DEE
 function spark(cx: number, cy: number, r: number, fill: string, opacity = 1): string {
   return `<path d="M${cx} ${cy - r} C${cx + r * 0.22} ${cy - r * 0.28} ${cx + r * 0.28} ${cy - r * 0.22} ${cx + r} ${cy} C${cx + r * 0.28} ${cy + r * 0.22} ${cx + r * 0.22} ${cy + r * 0.28} ${cx} ${cy + r} C${cx - r * 0.22} ${cy + r * 0.28} ${cx - r * 0.28} ${cy + r * 0.22} ${cx - r} ${cy} C${cx - r * 0.28} ${cy - r * 0.22} ${cx - r * 0.22} ${cy - r * 0.28} ${cx} ${cy - r}Z" fill="${fill}" opacity="${opacity}"/>`;
 }
-// حلقات متحدة المركز — موتيف الهوية الكبير (ينزف خارج الحواف)
+// حلقات متحدة المركز — عنصر بصري متكرر الهوية الكبير (ينزف خارج الحواف)
 function rings(cx: number, cy: number, base: number, n: number, stroke: string): string {
   return Array.from({ length: n }, (_, k) =>
     `<circle cx="${cx}" cy="${cy}" r="${base + k * 46}" fill="none" stroke="${stroke}" stroke-width="1.5" opacity="${(0.5 - k * 0.09).toFixed(2)}"/>`
@@ -844,7 +844,7 @@ function renderCardsSheetSvg(d: CardsData, variant: "carousel" | "storyboard" | 
     }
   };
 
-  // ── كتلة الإطار الفيلمي: شريط فيلم بثقوبه + كلابر بالمشهد + رسم مشهدي + شارة مدة + مسار صوت/حركة ──
+  // ── كتلة الإطار الفيلمي: شريط فيلم بثقوبه + مشهد افتتاحي بالمشهد + رسم مشهدي + شارة مدة + مسار صوت/حركة ──
   const frameBlock = (i: number, y0: number, c: { tag: string; meta?: string }, acc: string): string => {
     const fx = PAD + 26, fy = y0 + 32;
     const holes = (hx: number) => Array.from({ length: 6 }, (_, k) =>
@@ -1677,7 +1677,7 @@ export async function POST(request: Request) {
   if (visualType === "carousel" || visualType === "storyboard" || visualType === "motion_script") {
     const variant = visualType === "carousel" ? "carousel" as const : visualType === "storyboard" ? "storyboard" as const : "motion" as const;
     try {
-      // سقف أوسع: ستوري بورد من ستة مشاهد عربية غنية يتجاوز ٩٠٠ توكن فيقتطع JSON ويفشل التحليل
+      // سقف أوسع: ستوري بورد من ستة مشاهد عربية غنية يتجاوز ٩٠٠ رمز فيقتطع JSON ويفشل التحليل
       let data: CardsData;
       try {
         data = parseJson<CardsData>(await callExtractor(apiKey, 2000, cardsDataPrompt(engineDescription, variant)));

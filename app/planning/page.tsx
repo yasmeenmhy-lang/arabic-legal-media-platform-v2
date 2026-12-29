@@ -57,7 +57,7 @@ type SmartPlanResult = {
 
 // ── Status helpers ─────────────────────────────────────────────────────────
 
-// بقرارها: المواعيد معزولة لكل حساب — لا تداخل بين الحسابات على نفس الجهاز
+// بقرار معتمد: المواعيد معزولة لكل حساب — لا تداخل بين الحسابات على نفس الجهاز
 function getTargetDate(id: string): string {
   if (typeof window === "undefined") return "";
   adoptLegacyKey(`lawyer-media:target-publication-date:${id}`);
@@ -149,7 +149,7 @@ const STAGE_LABELS = [
   "التحسين",
 ];
 
-// كل الروابط تفتح المحتوى نفسه (لا صفحة إنشاء فاضية) — تُضبط الجهة النشطة قبل الانتقال
+// كل الروابط تفتح المحتوى نفسه (لا صفحة إنشاء فارغة) — تُضبط الجهة النشطة قبل الانتقال
 // فتفتح المراجعة على المحتوى المحدَّد. مراحل الفكرة/التحسين تُوجَّه للمراجعة أيضاً
 // (المحتوى قائم فعلاً) بدل استوديو الإنشاء الفارغ.
 const STAGE_HREFS = [
@@ -1313,7 +1313,7 @@ export default function CalendarV2Page() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tab, setTab] = useState<ViewTab>("calendar");
   const [search, setSearch] = useState("");
-  // القائمة المنسدلة لنتائج البحث — بقرارها: اقتراحات حية والنقر يفتح تفاصيل المحتوى
+  // القائمة المنسدلة لنتائج البحث — بقرار معتمد: اقتراحات حية والنقر يفتح تفاصيل المحتوى
   const [searchFocus, setSearchFocus] = useState(false);
   const [filterStatus, setFilterStatus] = useState<DisplayStatus | "">("");
   const [dayPanel, setDayPanel] = useState<{ date: string; items: StoredContentRecord[] } | null>(null);
@@ -1589,7 +1589,7 @@ export default function CalendarV2Page() {
         </div>
       </div>
 
-      {/* بقرارها: عند اختيار لون (حالة) أو البحث تظهر قائمة المحتوى ذي العلاقة فوراً — لا تختفي المسودات غير المجدولة خلف التقويم */}
+      {/* بقرار معتمد: عند اختيار لون (حالة) أو البحث تظهر قائمة المحتوى ذي العلاقة فوراً — لا تختفي المسودات غير المجدولة خلف التقويم */}
       {(filterStatus || search.trim()) ? (
         <Panel>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -1648,7 +1648,7 @@ export default function CalendarV2Page() {
           ))}
         </div>
 
-        {/* بقرارها: التقويم يظهر دائماً حتى بلا محتوى — تلميح مدمج بدل إخفاء الشبكة */}
+        {/* بقرار معتمد: التقويم يظهر دائماً حتى بلا محتوى — تلميح مدمج بدل إخفاء الشبكة */}
         {records.length === 0 ? (
           <p className="mb-3 flex items-center justify-center gap-2 rounded-lg bg-paper px-3 py-2 text-sm text-ink/55">
             لا يوجد محتوى محفوظ بعد —
