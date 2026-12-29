@@ -2,11 +2,6 @@
   "framework": "nextjs",
   "installCommand": "pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm run vercel-build",
-  "git": {
-    "deploymentEnabled": {
-      "claude/business-analysis-requirements-9edzut": true
-    }
-  },
   "functions": {
     "app/api/content-studio/generate/route.ts": { "maxDuration": 300 },
     "app/api/reviews/route.ts": { "maxDuration": 300 },
