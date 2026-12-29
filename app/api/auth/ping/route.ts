@@ -10,7 +10,7 @@ import { touchSession, withDbTimeout } from "@/lib/access-db";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// نبض النشاط — الخصوصية بقرار مالكة المنصة: يُسجَّل مسار الصفحة فقط (بلا معاملات استعلام)
+// نبض النشاط — الخصوصية بقرار معتمد: يُسجَّل مسار الصفحة فقط (بلا معاملات استعلام)
 // ولا يُرسَل أو يُخزَّن أي نص أو محتوى يكتبه المستخدم إطلاقاً
 export async function POST(request: Request) {
   if (!isAuthConfigured()) return NextResponse.json({ ok: true });

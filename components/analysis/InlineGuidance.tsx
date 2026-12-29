@@ -8,7 +8,7 @@ import { riskDisplayLabel, type LanguageQualityIssue, type ReviewResult } from "
 const severityOrder = { critical: 0, high: 1, medium: 2, low: 3 } as const;
 
 // ★ التدقيق المباشر يعمل بالطبقة الإملائية الثابتة نفسها التي يعمل بها المحرك
-// (lib/arabic-spelling.ts) — بقرار مالكة المنصة. كانت هنا قائمة خمس عشرة كلمة
+// (lib/arabic-spelling.ts) — بقرار معتمد. كانت هنا قائمة خمس عشرة كلمة
 // منفصلة، فكان ما يظهر أثناء الكتابة يخالف ما يحكم به المحرك بعد التحليل.
 // مرجعٌ واحد للإملاء في المنصة كلها: ما يُرصد في المحرر هو ما يُرصد في التقرير.
 export function detectInlineWritingIssues(value: string): LanguageQualityIssue[] {

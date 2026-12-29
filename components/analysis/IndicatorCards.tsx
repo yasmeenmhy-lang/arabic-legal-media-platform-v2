@@ -12,7 +12,7 @@ function sevTag(severity: "critical" | "high" | "medium" | "low") {
   return { label: "منخفض", cls: "bg-slate-100 text-slate-600" };
 }
 
-// تسميات معيارية قابلة للقياس — بقرار مالكة المنصة: لا أوصاف ذوقية (ممتاز/جيد/ضعيف)
+// تسميات معيارية قابلة للقياس — بقرار معتمد: لا أوصاف ذوقية (ممتاز/جيد/ضعيف)
 function qualLabel(score: number) {
   if (score >= 85) return { label: "مستوفٍ بدرجة عالية", cls: "bg-green-100 text-green-800" };
   if (score >= 70) return { label: "مستوفٍ", cls: "bg-blue-100 text-blue-800" };
@@ -114,11 +114,11 @@ export function professionalismKpiTone(score: number): "good" | "gold" | "danger
 }
 
 export function professionalismExplanation(score: number) {
-  // عند الاستيفاء لا يُعرض «إصلاح مقترح» — بقرار مالكة المنصة: لا حاجة لتوجيه على نتيجة سليمة
+  // عند الاستيفاء لا يُعرض «إصلاح مقترح» — بقرار معتمد: لا حاجة لتوجيه على نتيجة سليمة
   if (score >= 80) return { explanation: "لم يتم رصد ملاحظات فيما يتصل بالرصانة والالتزام المهني وفق المعايير المعتمدة.", action: "" };
   // بقاعدة معادلة السياق التأسيسية: نوع المحتوى يحدد مقاييسه — لا يُطلب «أسلوب
   // أكاديمي» من منشور توعوي لجمهور عام؛ الإصلاح يوجَّه لمعايير النوع نفسه
-  // ★ الحالات الثلاث على صيغة مالكة المنصة نفسها (رصدٌ لا حكم): تُنفى في حال
+  // ★ الحالات الثلاث على الصيغة المعتمدة نفسها (رصدٌ لا حكم): تُنفى في حال
   // الاستيفاء وتُثبت في غيرها، بالألفاظ ذاتها — بلا حكم على الأسلوب ولا على كاتبه.
   if (score >= 60) return { explanation: "رُصدت ملاحظات فيما يتصل بالرصانة والالتزام المهني وفق المعايير المعتمدة.", action: "عالِج المواضع المرصودة في محور اللغة بما يتفق مع المعايير المعتمدة." };
   return { explanation: "رُصدت ملاحظات جوهرية فيما يتصل بالرصانة والالتزام المهني وفق المعايير المعتمدة.", action: "عالِج المواضع المرصودة في محور اللغة قبل الاعتماد بما يتفق مع المعايير المعتمدة." };
@@ -199,7 +199,7 @@ export function RiskIndicatorCard({ review, staticSummary }: { review: ReviewRes
   // تقييم متعذر ≠ منخفض: يُعرض محايداً رمادياً لا أخضر
   const assessmentFailed = (review.riskScoreExplanation.explanation ?? "").includes("تعذّر");
   const parties = review.riskScoreExplanation.affectedParties ?? [];
-  // بقرار مالكة المنصة: انعدام المخاطر يُسمى «لا يوجد مخاطر» ويُعرض أخضر —
+  // بقرار معتمد: انعدام المخاطر يُسمى «لا يوجد مخاطر» ويُعرض أخضر —
   // والأخضر محجوز له وحده؛ منخفض أصفر فاتح، متوسط برتقالي، مرتفع أحمر
   const noRisks = !assessmentFailed && hasNoRisks(review.riskLevel, parties.length, review.findings.length);
   const tone = assessmentFailed ? ("neutral" as const) : noRisks ? ("good" as const) : riskKpiTone(review.riskLevel);
@@ -228,7 +228,7 @@ export function RiskIndicatorCard({ review, staticSummary }: { review: ReviewRes
         </span>
       }
     >
-      {/* ★ اتساق البطاقة (بقرار مالكة المنصة): «لا يوجد مخاطر» لا تُعرض معها جهات
+      {/* ★ اتساق البطاقة (بقرار معتمد): «لا يوجد مخاطر» لا تُعرض معها جهات
           متضررة — كانت البطاقة تنفي الأثر بنصها وتعرض الجهات الثلاث في آن واحد */}
       {noRisks ? (
         <p className="text-sm leading-7 text-ink/70">لم يُرصد أثر على الموكل أو المحامي أو المهنة.</p>

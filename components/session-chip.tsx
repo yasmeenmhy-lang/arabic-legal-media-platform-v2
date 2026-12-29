@@ -6,7 +6,7 @@ import { LogIn, LogOut } from "lucide-react";
 import { setSessionUser } from "@/lib/user-scope";
 import { clearActiveContentSelection } from "@/lib/content-record-store";
 
-// شارة الجلسة في الترويسة — بقرار مالكة المنصة:
+// شارة الجلسة في الترويسة — بقرار معتمد:
 // غير الداخل يرى زر «تسجيل الدخول» دائماً، والداخل يرى اسمه الحقيقي وزر «تسجيل الخروج».
 // لا اسم تجريبياً ثابتاً ولا مسمى وظيفياً.
 type ChipState =

@@ -189,7 +189,7 @@ export function deriveReviewStatus({
   requestedStatus?: ReviewReadinessStatus;
 }): ReviewReadinessStatus {
   if (requestedStatus && ["EXPORTED", "SHARED", "READY_FOR_PUBLISHING"].includes(requestedStatus)) return requestedStatus;
-  // ★ اللغة لا تحجب (بقرار مالكة المنصة): الامتثال والمخاطر وحدهما يقرّران
+  // ★ اللغة لا تحجب (بقرار معتمد): الامتثال والمخاطر وحدهما يقرّران
   if (riskLevel === "بالغ" || riskLevel === "مرتفع" || complianceScore < 70) return "NEEDS_CORRECTION";
   return "REVIEW_REQUIRED";
 }

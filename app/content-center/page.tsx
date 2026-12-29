@@ -222,7 +222,7 @@ const SUPPORTED_VISUAL_OUTPUTS: Partial<Record<ContentKind, VisualOutputsSpec>> 
     ],
   },
   // «محتوى بصري»: المرئي هو المنتج — الكتالوج الخلاق الكامل لترجمة النص المقترح،
-  // المتاح يعمل فوراً والقادم موسوم «قريبًا» حتى تُبنى مراحله بقرار مالكة المنصة
+  // المتاح يعمل فوراً والقادم موسوم «قريبًا» حتى تُبنى مراحله بقرار معتمد
   visual_content: {
     title: "ترجمة المحتوى بصرياً — تحويل النص المقترح إلى مرئي",
     optIn: "",
@@ -287,7 +287,7 @@ const contentSources: SourceEntry[] = [
     label: "أخبار نظامية عالمية",
     icon: "🌐",
     // زوايا خبر محايدة تنطبق على أي تخصص — مجال الخبر يأتي تلقائياً من «التخصص»
-    // المختار أعلاه، فلا تظهر خيارات من خارج مجاله أبداً (بقرار مالكة المنصة).
+    // المختار أعلاه، فلا تظهر خيارات من خارج مجاله أبداً (بقرار معتمد).
     subs: [
       { key: "legislation", label: "تشريعات وأنظمة عالمية جديدة" },
       { key: "court-rulings", label: "حكم قضائي دولي بارز" },
@@ -475,7 +475,7 @@ const purposeIcons: Record<string, React.ReactNode> = {
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 
-// تسميات معيارية قابلة للقياس — بقرار مالكة المنصة: لا أوصاف ذوقية (ممتاز/جيد/ضعيف)
+// تسميات معيارية قابلة للقياس — بقرار معتمد: لا أوصاف ذوقية (ممتاز/جيد/ضعيف)
 function qualLabel(score: number) {
   if (score >= 85) return { label: "مستوفٍ بدرجة عالية", cls: "bg-green-100 text-green-800" };
   if (score >= 70) return { label: "مستوفٍ", cls: "bg-blue-100 text-blue-800" };
@@ -519,11 +519,11 @@ function professionalismKpiTone(score: number): "good" | "gold" | "danger" {
 }
 
 function professionalismExplanation(score: number) {
-  // عند الاستيفاء لا يُعرض «إصلاح مقترح» — بقرار مالكة المنصة: لا حاجة لتوجيه على نتيجة سليمة
+  // عند الاستيفاء لا يُعرض «إصلاح مقترح» — بقرار معتمد: لا حاجة لتوجيه على نتيجة سليمة
   if (score >= 80) return { explanation: "لم يتم رصد ملاحظات فيما يتصل بالرصانة والالتزام المهني وفق المعايير المعتمدة.", action: "" };
   // بقاعدة معادلة السياق التأسيسية: نوع المحتوى يحدد مقاييسه — لا يُطلب «أسلوب
   // أكاديمي» من منشور توعوي لجمهور عام؛ الإصلاح يوجَّه لمعايير النوع نفسه
-  // ★ الحالات الثلاث على صيغة مالكة المنصة نفسها (رصدٌ لا حكم) — مطابقة لما في
+  // ★ الحالات الثلاث على الصيغة المعتمدة نفسها (رصدٌ لا حكم) — مطابقة لما في
   // components/analysis/IndicatorCards.tsx حرفاً بحرف
   if (score >= 60) return { explanation: "رُصدت ملاحظات فيما يتصل بالرصانة والالتزام المهني وفق المعايير المعتمدة.", action: "عالِج المواضع المرصودة في محور اللغة بما يتفق مع المعايير المعتمدة." };
   return { explanation: "رُصدت ملاحظات جوهرية فيما يتصل بالرصانة والالتزام المهني وفق المعايير المعتمدة.", action: "عالِج المواضع المرصودة في محور اللغة قبل الاعتماد بما يتفق مع المعايير المعتمدة." };
@@ -585,7 +585,7 @@ function createDraftRecord(
     sourceGovernance?: StoredContentVersion["sourceGovernance"];
     sourceDossier?: SourceDossier;
   },
-  // بقرار مالكة المنصة: المرئيات تنتقل مع المحتوى وتُحفظ في السجل فلا تختفي
+  // بقرار معتمد: المرئيات تنتقل مع المحتوى وتُحفظ في السجل فلا تختفي
   visuals: Omit<StoredVisual, "id" | "createdAt">[] = []
 ): string {
   const id = `studio-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -694,7 +694,7 @@ export default function ContentStudioPage() {
   const [vtStyle, setVtStyle] = useState("");
   const [vtDimensions, setVtDimensions] = useState("");
   const [vtEditText, setVtEditText] = useState("");
-  // تحرير نصوص المرئي SVG مباشرة (بأمر مالكة المنصة: كل نص قابل للتعديل)
+  // تحرير نصوص المرئي SVG مباشرة (بقرار معتمد ملزم: كل نص قابل للتعديل)
   const [vtSvgEditing, setVtSvgEditing] = useState(false);
   const [vtSvgEdits, setVtSvgEdits] = useState<string[]>([]);
   const [vtConfirming, setVtConfirming] = useState(false);
@@ -712,7 +712,7 @@ export default function ContentStudioPage() {
   // مسار الاستوديو: ثلاث نسخ يختار منها المستخدم + نصوص الخطة للمقارنة (كشف تشويه العربي)
   const [vtVariants, setVtVariants] = useState<{ url: string; flagged?: boolean; extracted?: string; checked?: boolean }[]>([]);
   const [vtPlanTexts, setVtPlanTexts] = useState<{ title?: string; subtitle?: string; sections?: { heading: string; bullets: string[]; stat?: string }[]; importantNumbers?: string[] } | null>(null);
-  // بأمر مالكة المنصة: لا تنزيل/اعتماد قبل تأكيد المستخدم صراحةً أنه قارن النصوص العربية
+  // بقرار معتمد ملزم: لا تنزيل/اعتماد قبل تأكيد المستخدم صراحةً أنه قارن النصوص العربية
   const [vtTextConfirmed, setVtTextConfirmed] = useState(false);
   // المرئي مكمّل للنص: القسم يظهر مباشرة للأنواع البصرية فقط، وبقية الأنواع تفتحه اختيارياً بعد النص
   const [vtSectionOpen, setVtSectionOpen] = useState(false);
@@ -781,9 +781,9 @@ export default function ContentStudioPage() {
   const [generatedDossier, setGeneratedDossier] = useState<SourceDossier | undefined>(undefined);
   // إشعار المصارحة: طُلب مرجع ولم يُعثر عليه — يُعرض صراحةً بدل الصمت (بقرار المالكة)
   const [generatedSourceNote, setGeneratedSourceNote] = useState("");
-  // معاينة المحتوى المقترح بعرض قراءة نظيف بدل صندوق التحرير (بطلب مالكة المنصة)
+  // معاينة المحتوى المقترح بعرض قراءة نظيف بدل صندوق التحرير (بطلب معتمد)
   const [previewGenerated, setPreviewGenerated] = useState(false);
-  // عدّاد التكلفة الداخلي (يصل من الخادم لمالكة المنصة وحدها — يبقى undefined لغيرها)
+  // عدّاد التكلفة الداخلي (يصل من الخادم لحساب المدير وحده — يبقى undefined لغيرها)
   const [opCostUsd, setOpCostUsd] = useState<number | undefined>(undefined);
   const [opBalanceUsd, setOpBalanceUsd] = useState<number | undefined>(undefined);
   const [generating, setGenerating] = useState(false);
@@ -809,13 +809,13 @@ export default function ContentStudioPage() {
   const [improvedLoading, setImprovedLoading] = useState(false);
   const [improvedTextAI, setImprovedTextAI] = useState("");
   const [improvedError, setImprovedError] = useState("");
-  // إقرار وجود مرجع في مسار إعادة الصياغة (بقرار مالكة المنصة) — يوجّه دعم الصياغة
+  // إقرار وجود مرجع في مسار إعادة الصياغة (بقرار معتمد) — يوجّه دعم الصياغة
   // بمرجع موثّق من المصادر المعتمدة، تماماً كنظيره في صفحة المراجعة.
   const [improvedHasSource, setImprovedHasSource] = useState(false);
   const [improvedSourceHint, setImprovedSourceHint] = useState("");
   // المصادر المعتمدة المجلوبة لإعادة الصياغة — تُعرض كأدلة مرئية
   const [improvedSources, setImprovedSources] = useState<Source[]>([]);
-  // ★ بقرار مالكة المنصة: «المراجع لا تُخفى — تظهر وتنتقل للمراجعة ولا تختفي،
+  // ★ بقرار معتمد: «المراجع لا تُخفى — تظهر وتنتقل للمراجعة ولا تختفي،
   // تبقى بالسجلات». فتُجمع مصادر الإنشاء وإعادة الصياغة معاً ولا يُسقط أحدهما
   // الآخر: كان الأحدث يحجب الأقدم فتضيع مصادر استند إليها النص فعلاً.
   // وتُحفظ مع كل إصدار فتنتقل إلى التحليل التفصيلي وتبقى في السجل.
@@ -832,10 +832,10 @@ export default function ContentStudioPage() {
   const activeWebSourcesValue = activeWebSources.length > 0 ? activeWebSources : undefined;
   // إشعار المصارحة لمسار إعادة الصياغة — طُلب مرجع ولم يُعثر عليه
   const [improvedSourceNote, setImprovedSourceNote] = useState("");
-  // معاينة القراءة النظيفة (بطلب مالكة المنصة) — للنص محل المراجعة وللصياغة التحسينية
+  // معاينة القراءة النظيفة (بطلب معتمد) — للنص محل المراجعة وللصياغة التحسينية
   const [previewStudioReview, setPreviewStudioReview] = useState(false);
   const [previewImproved, setPreviewImproved] = useState(false);
-  // بوابة الإقرار قبل النشر المباشر (بقرار مالكة المنصة)
+  // بوابة الإقرار قبل النشر المباشر (بقرار معتمد)
   const [publishAckOpen, setPublishAckOpen] = useState(false);
 
   // Action feedback
@@ -912,7 +912,7 @@ export default function ContentStudioPage() {
     ((providerInfo.openai && providerInfo.openaiVerified) || (!providerInfo.openai && providerInfo.gemini))
   );
 
-  // الكونسبت بقرار مالكة المنصة: فتح تبويب الاستوديو من القائمة = صفحة جديدة نظيفة
+  // الكونسبت بقرار معتمد: فتح تبويب الاستوديو من القائمة = صفحة جديدة نظيفة
   // دائماً؛ أما «العودة من التحليل التفصيلي» (results=1) فهي وحدها تعيد فتح نتائج
   // النص نفسه — التنقل داخل الدورة لا يضيع المعلومات، وبدء عمل جديد لا يُفرض عليه قديم.
   useEffect(() => {
@@ -1060,7 +1060,7 @@ type ServerGovernance = {
   article10Applied?: boolean; generalAllowed?: boolean; stopped?: boolean;
   violations?: string[]; correctionRounds?: number; outcome?: string;
 };
-// تحويل ملخص الخادم إلى سجل الحوكمة المحفوظ مع النسخة (بقرار مالكة المنصة:
+// تحويل ملخص الخادم إلى سجل الحوكمة المحفوظ مع النسخة (بقرار معتمد:
 // التصريح وسياقه يُحفظان فلا يضيعان عند فتح النسخة لاحقاً)
 function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | undefined) {
   if (!gov && !notice) return undefined;
@@ -1132,7 +1132,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
   }
 
   // مدخلات نموذج الإنشاء التي تُحفظ مع المهمة المعلّقة وتُستعاد عند الاستئناف —
-  // سدّ ثغرة رصدتها مالكة المنصة: الخروج فور «أنشئ» قبل وصول رقم المهمة كان يُضيع
+  // سدّ ثغرة مرصودة: الخروج فور «أنشئ» قبل وصول رقم المهمة كان يُضيع
   // المدخلات، وحتى الاستئناف برقم مهمة كان يعيد النص بلا سياقه (فيفشل التحليل بعده).
   type GenPendingInputs = {
     kind?: ContentKind | null; channel?: string; audience?: string; purpose?: string; specialty?: string;
@@ -1243,7 +1243,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           ? `أخبار قانونية عالمية — ${contentSources.find((s) => s.key === "global-news")?.subs?.find((sub) => sub.key === globalSub)?.label ?? globalSub}`
           : contentSources.find((s) => s.key === source)?.label ?? source;
 
-      // ★ حفظ مُسبق قبل الإرسال (سدّ ثغرة رصدتها مالكة المنصة): الجوال يجمّد التنفيذ
+      // ★ حفظ مُسبق قبل الإرسال (سدّ ثغرة مرصودة): الجوال يجمّد التنفيذ
       // لحظة المغادرة، فلو انتظرنا رقم المهمة لضاعت المدخلات إن خرجت قبل وصول الرد.
       // تُكتب المدخلات الآن، ويُلحق رقم المهمة فور وصوله — فلا يضيع عمل مهما كانت
       // لحظة الخروج.
@@ -1333,7 +1333,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
 
   // ── Run review ──
 
-  // مهمة التحليل الخلفية — بقرار مالكة المنصة: لا يلزم البقاء في الصفحة كي لا يتوقف
+  // مهمة التحليل الخلفية — بقرار معتمد: لا يلزم البقاء في الصفحة كي لا يتوقف
   // التحليل ولا تضيع نتيجته. نفس أسلوب مهام الإنشاء الخلفية تماماً: الخادم يسجّل مهمة
   // ويرد فوراً برقمها، ويكمل التحليل عبر waitUntil ولو غادرت المستخدمة الصفحة أو
   // أغلقت المتصفح؛ وعند العودة يُستأنف الاستطلاع تلقائياً وتظهر النتيجة بلا فقدان.
@@ -1373,7 +1373,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
     try { pending = JSON.parse(raw); } catch { /* قيمة تالفة */ }
     if (!pending?.jobId) {
       // سجل مُسبق بلا رقم مهمة: خرجت المستخدمة قبل وصول الرد — النص يُستعاد بدل أن
-      // يُرمى (الثغرة التي رصدتها مالكة المنصة: الخروج وقت التحليل كان يُضيع المحتوى).
+      // يُرمى (الثغرة التي مرصودة: الخروج وقت التحليل كان يُضيع المحتوى).
       const fresh = (pending?.at ?? 0) > 0 && Date.now() - (pending?.at ?? 0) < 24 * 60 * 60 * 1000;
       if (pending?.body && fresh) {
         setPath("review");
@@ -1527,7 +1527,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
       return;
     }
 
-    // ★ حفظ مُسبق قبل الإرسال (سدّ ثغرة رصدتها مالكة المنصة): الجوال يجمّد التنفيذ
+    // ★ حفظ مُسبق قبل الإرسال (سدّ ثغرة مرصودة): الجوال يجمّد التنفيذ
     // لحظة المغادرة، فلو انتظرنا رقم المهمة لضاع النص إن خرجت قبل وصول الرد.
     // يُكتب السجل الآن، ويُحدَّث برقم المهمة فور وصوله، ويُزال عند اكتمال النتيجة.
     try {
@@ -1693,7 +1693,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
 
   // ── Save draft ──
 
-  // بقرار مالكة المنصة: المرئي المولّد بعد المراجعة القانونية يلتحق فوراً بالإصدار الحالي
+  // بقرار معتمد: المرئي المولّد بعد المراجعة القانونية يلتحق فوراً بالإصدار الحالي
   // في سجل المحتوى (إن وُجد سجل مُحلَّل في هذه الجلسة) فلا يختفي عند مغادرة الصفحة.
   // مفاتيح البصمة تمنع تكرار حفظ المرئي نفسه أكثر من مرة في السجل الواحد
   const persistedVisualKeysRef = useRef<Set<string>>(new Set());
@@ -1722,7 +1722,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [contentId]);
 
-  // بقرار مالكة المنصة: كل مرئي مولّد في الجلسة يُحفظ مع المحتوى في السجل فلا يختفي —
+  // بقرار معتمد: كل مرئي مولّد في الجلسة يُحفظ مع المحتوى في السجل فلا يختفي —
   // والصور تُضغط قبل الحفظ فلا تسقط بسبب حصة التخزين
   async function collectSessionVisuals(): Promise<Omit<StoredVisual, "id" | "createdAt">[]> {
     const visuals: Omit<StoredVisual, "id" | "createdAt">[] = [];
@@ -1755,7 +1755,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
         flash("محفوظ في سجل المحتوى.");
         return;
       }
-      // ★ بأمر مالكة المنصة: الحفظ لا يُضيع التحليل القائم — إن كانت النتيجة معروضة
+      // ★ بقرار معتمد ملزم: الحفظ لا يُضيع التحليل القائم — إن كانت النتيجة معروضة
       // تُحفظ النسخة بتحليلها كاملاً (الحكم يسافر مع النص)، ولا يُطلب تحليل من جديد
       if (review && kind) {
         const saved = upsertAnalyzedVersion({
@@ -1794,7 +1794,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
   // احتياطي إن لم تجد نسخة معتمدة مطابقة للمحتوى النشط، فينتقل بها المستخدم دون علم
   // إلى نص آخر مختلف تماماً. الاعتماد هنا يمر بنفس بوابة صفحة المراجعة نفسها (لا
   // اعتماد بلا امتثال كامل ولا مخاطر عالية) فتصبح هذه النسخة تحديداً هي المطابقة.
-  // بوابة الإقرار قبل النشر (بقرار مالكة المنصة): تفتح النافذة بعد اجتياز الحواجز،
+  // بوابة الإقرار قبل النشر (بقرار معتمد): تفتح النافذة بعد اجتياز الحواجز،
   // وتأكيدها يستدعي النشر الفعلي. المرتفع/البالغ لا يكون RECOMMENDED فلا يصل هنا.
   function requestPublish() {
     if (!review || review.publicationDecision.outcome !== "RECOMMENDED") {
@@ -2119,7 +2119,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
       setVtProviderNote(data.providerNote ?? "");
       setVtPremiumError(data.premiumError ?? "");
       setVtEditText("");
-      // بقرار مالكة المنصة: المرئي المولّد بعد المراجعة القانونية يلتحق فوراً بسجل المحتوى فلا يختفي
+      // بقرار معتمد: المرئي المولّد بعد المراجعة القانونية يلتحق فوراً بسجل المحتوى فلا يختفي
       if (data.svgCode) persistVisualToRecord({ visualType: vtType, visualTypeLabel: VISUAL_ENGINE_LABELS[vtType] ?? "مرئي", svg: data.svgCode });
       if (premiumUrl) persistVisualToRecord({ visualType: "image", visualTypeLabel: "مرئي احترافي", imageUrl: premiumUrl, provider: data.provider || undefined });
     } catch {
@@ -2420,7 +2420,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
       const hIn = Math.min(7.5, (h / w) * 10);
       const wIn = hIn >= 7.5 ? (w / h) * 7.5 : 10;
       slide.addImage({ data: dataUrl, x: (10 - wIn) / 2, y: (7.5 - hIn) / 2, w: wIn, h: hIn });
-      // بقرار مالكة المنصة: الصورة النقطية لا يُعدَّل ما بداخلها — فتُرفق شريحة ثانية
+      // بقرار معتمد: الصورة النقطية لا يُعدَّل ما بداخلها — فتُرفق شريحة ثانية
       // تحمل نصوص الخطة البصرية كاملة كنصوص أصلية قابلة للتعديل والنسخ
       if (vtPlan) {
         const ts = pptx.addSlide();
@@ -2524,7 +2524,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
       }
       if (data.svgCode) {
         setImageGenSvg(data.svgCode);
-        // بقرار مالكة المنصة: المرئي المولّد يلتحق بسجل المحتوى فور توليده فلا يختفي
+        // بقرار معتمد: المرئي المولّد يلتحق بسجل المحتوى فور توليده فلا يختفي
         persistVisualToRecord({ visualType: "image", visualTypeLabel: "مرئي من وصف", svg: data.svgCode });
       } else if (data.premiumError) {
         // فشل المزود: بطاقة حالة صادقة فقط — لا صورة بديلة ولا احتياط قديم
@@ -2697,7 +2697,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           title="إطار المحتوى"
         />
 
-        {/* بقرار مالكة المنصة: السياق أكورديون يُطوى تلقائياً عند عرض النتائج (نص مُنشأ
+        {/* بقرار معتمد: السياق أكورديون يُطوى تلقائياً عند عرض النتائج (نص مُنشأ
             أو مراجعة جاهزة) فلا يشغل مساحة فوق المحتوى — ويبقى مفتوحاً أثناء الإدخال */}
         <details open={!review && !generatedText} className="group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-line bg-paper px-4 py-3 text-sm font-semibold text-ink focus-ring">
@@ -3873,7 +3873,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           <div className="mb-4 flex items-center justify-between">
             <SectionTitle title="المحتوى المقترح" />
             <div className="flex items-center gap-3">
-              {/* معاينة القراءة النظيفة (بطلب مالكة المنصة) — تبديل بين التحرير والمعاينة */}
+              {/* معاينة القراءة النظيفة (بطلب معتمد) — تبديل بين التحرير والمعاينة */}
               <button
                 type="button"
                 onClick={() => setPreviewGenerated((v) => !v)}
@@ -3893,7 +3893,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           </div>
 
           {/* توزيع رأسي: المحرّر أولاً، ثم ترجمة المحتوى بصرياً أسفله — بلا عمود جانبي
-              يترك مساحة فارغة حين يقصر أحد القسمين عن الآخر (بقرار مالكة المنصة) */}
+              يترك مساحة فارغة حين يقصر أحد القسمين عن الآخر (بقرار معتمد) */}
           <div>
           <div className="min-w-0">
           {/* Text — always shown first. وضع المعاينة: عرض قراءة نظيف بلا صندوق تحرير */}
@@ -4635,7 +4635,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
             // تقييم متعذر ≠ منخفض: يُعرض محايداً رمادياً لا أخضر
             const assessmentFailed = (review.riskScoreExplanation.explanation ?? "").includes("تعذّر");
             const parties = review.riskScoreExplanation.affectedParties ?? [];
-            // بقرار مالكة المنصة: انعدام المخاطر يُسمى «لا يوجد مخاطر» ويُعرض أخضر —
+            // بقرار معتمد: انعدام المخاطر يُسمى «لا يوجد مخاطر» ويُعرض أخضر —
             // والأخضر محجوز له وحده؛ منخفض أصفر فاتح، متوسط برتقالي، مرتفع أحمر
             const noRisks = !assessmentFailed && hasNoRisks(review.riskLevel, parties.length, review.findings.length);
             const tone = assessmentFailed ? ("neutral" as const) : noRisks ? ("good" as const) : riskKpiTone(review.riskLevel);
@@ -4806,7 +4806,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
                   صياغة تعالج الملاحظات وفق الضوابط المهنية، وتُفحص آلياً قبل عرضها.
                 </p>
 
-                {/* إقرار وجود مرجع (بقرار مالكة المنصة) — يوجّه إعادة الصياغة قبل توليدها:
+                {/* إقرار وجود مرجع (بقرار معتمد) — يوجّه إعادة الصياغة قبل توليدها:
                     عند التفعيل تُعزَّز بمرجع موثّق من المصادر المعتمدة ويُوثّق برابطه.
                     مطابق لنظيره في صفحة المراجعة ليتوحّد القسم اسماً ووظيفةً. */}
                 <div className="mb-4 rounded-lg border border-line bg-white/70 p-3">
@@ -5024,7 +5024,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
         <p className="text-sm text-red-600">{reviewError}</p>
       )}
 
-      {/* بوابة الإقرار قبل النشر المباشر (بقرار مالكة المنصة) */}
+      {/* بوابة الإقرار قبل النشر المباشر (بقرار معتمد) */}
       {review && (
         <PublishAcknowledgment
           open={publishAckOpen}

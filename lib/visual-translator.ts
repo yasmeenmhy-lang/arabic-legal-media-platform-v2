@@ -45,7 +45,7 @@ export async function generateVisualPlan(
   ctx: { channel?: string; audience?: string; purpose?: string; visualType?: string; contentType?: string; specialty?: string; source?: string }
 ): Promise<VisualPlan | null> {
   try {
-    // معادلة السياق (قاعدة أساسية بقرار مالكة المنصة): كل مدخل عامل حاكم له أثر إلزامي في الخطة
+    // معادلة السياق (قاعدة أساسية بقرار معتمد): كل مدخل عامل حاكم له أثر إلزامي في الخطة
     const audienceEffect = (ctx.audience ?? "").includes("زملاء") || (ctx.audience ?? "").includes("قانوني")
       ? "مصطلحات نظامية دقيقة"
       : (ctx.audience ?? "").includes("منشآت") || (ctx.audience ?? "").includes("أعمال")

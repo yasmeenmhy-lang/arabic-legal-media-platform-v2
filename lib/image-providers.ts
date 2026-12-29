@@ -59,7 +59,7 @@ async function openAiGenerate(prompt: string, w: number, h: number): Promise<Pre
   const res = await fetch("https://api.openai.com/v1/images/generations", {
     method: "POST",
     headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    // الجودة القصوى بقرار مالكة المنصة — أعلى دقة تفاصيل وخط (قابلة للتهيئة عبر OPENAI_IMAGE_QUALITY)
+    // الجودة القصوى بقرار معتمد — أعلى دقة تفاصيل وخط (قابلة للتهيئة عبر OPENAI_IMAGE_QUALITY)
     body: JSON.stringify({ model, prompt, size, quality: process.env.OPENAI_IMAGE_QUALITY || "high", output_format: "png" }),
   });
   if (!res.ok) throw new Error(`OpenAI ${res.status}`);
@@ -121,7 +121,7 @@ function describeFailure(name: "openai" | "gemini", e: unknown): string {
   return "تعذر إنشاء الصورة عبر الخدمة الاحترافية — أعد المحاولة، وإن استمرت المشكلة تواصل مع مسؤول المنصة.";
 }
 
-// توليد عدة نسخ لنفس الموجّه — بأمر مالكة المنصة: كل توليد بصري ثلاث نسخ يختار منها المستخدم.
+// توليد عدة نسخ لنفس الموجّه — بقرار معتمد ملزم: كل توليد بصري ثلاث نسخ يختار منها المستخدم.
 // OpenAI يدعم n في طلب واحد؛ Gemini يُكرَّر. عند فشل OpenAI كلياً يتولّى Gemini بديلاً.
 async function openAiVariants(prompt: string, w: number, h: number, count: number): Promise<PremiumImageResult[]> {
   const key = process.env.OPENAI_API_KEY;

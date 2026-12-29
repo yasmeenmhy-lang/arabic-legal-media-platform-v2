@@ -6,7 +6,7 @@ import { getBalanceUsd, setBalanceUsd, ledgerDb } from "@/lib/cost-ledger";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// دفتر الرصيد الداخلي — لمالكة المنصة (دور admin) وحدها: قراءة الرصيد وتحديثه عند الشحن.
+// دفتر الرصيد الداخلي — لحساب المدير (دور admin) وحده: قراءة الرصيد وتحديثه عند الشحن.
 // أي طلب من غير admin يُرفض دون كشف وجود الخاصية أصلاً.
 function isOwner(): boolean {
   try { return readSessionFromCookies()?.role === "admin"; } catch { return false; }

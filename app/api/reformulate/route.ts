@@ -44,7 +44,7 @@ const schema = z.object({
     excerpt: z.string().optional(),
     suggestion: z.string().optional()
   })).default([]),
-  // بقرار مالكة المنصة: البحث في التحسين يعمل إن كان النص يتضمن مصدراً — يُكشف تلقائياً،
+  // بقرار معتمد: البحث في التحسين يعمل إن كان النص يتضمن مصدراً — يُكشف تلقائياً،
   // أو يُقرّه المستخدم صراحةً من مسار المراجعة (hasSource) فيُدعَّم بمصدر موثوق حقيقي.
   hasSource: z.boolean().optional(),
   // وصف المرجع الذي يريده المستخدم أو رابطه — يوجّه البحث بدقة داخل المصادر المعتمدة.
@@ -74,7 +74,7 @@ async function callModel(apiKey: string, systemPrompt: string, userPrompt: strin
         max_tokens: 4096,
         thinking: { type: "disabled" },
         // تخزين مؤقت للموجّه الثابت الضخم (الدستور + المدونة + القواعد) — يخفض تكلفة
-        // مدخلاته نحو ٩٠٪ في كل نداء تالٍ خلال الجولات (بقرار مالكة المنصة لضبط الاستهلاك)
+        // مدخلاته نحو ٩٠٪ في كل نداء تالٍ خلال الجولات (بقرار معتمد لضبط الاستهلاك)
         system: [{ type: "text", text: systemPrompt, cache_control: { type: "ephemeral" } }],
         messages
       })
@@ -108,7 +108,7 @@ async function verifySuggestion(
   // فلا تُقاس مخاطر صياغة مقترحة بمعزل عن مخالفاتها المرصودة.
   const semantic = await runSemanticAnalysis(text, context);
   const evaluation = await evaluateContent(text, context, semantic.findings);
-  // ★ بقرار مالكة المنصة: يحجب عرض الصياغة الخطأُ القطعي (إملاء/نحو/اتساق مصطلحات)
+  // ★ بقرار معتمد: يحجب عرض الصياغة الخطأُ القطعي (إملاء/نحو/اتساق مصطلحات)
   // والمخالفة والمخاطر؛ أما الملاحظة الأسلوبية (أسلوب/وضوح) فإرشادية لا تحجب — فلا
   // تدخل الصياغة النظيفة حلقةً لا تنتهي بسبب تفضيل ذوقي متغيّر. الكشف كما هو.
   const hardLangErrors = countHardLanguageErrors(evaluation.language.issues);
@@ -231,7 +231,7 @@ async function runReformulation(data: z.infer<typeof schema>, apiKey: string): P
       // إخفاق مسمى بمرحلته (الدفعة ج) — تسري المادة (١٠) على مضمون الصياغة، لكن
       // الملاحظة المعروضة تقنية صادقة لا تصريح «لا يوجد مصدر»: بعد استنفاد محاولات
       // محرك الفهم الثلاث لم يبدأ البحث أصلاً، فتقرير غياب المصدر كذبٌ محتمل
-      // (بقرار مالكة المنصة ٢٠٢٦-٠٧-٢٨: «أهم شي لا يكذب»). يسري على مسارَي
+      // (قرار معتمد ٢٠٢٦-٠٧-٢٨: عدم الكذب مقدَّم على كل اعتبار). يسري على مسارَي
       // إعادة الصياغة معاً — المراجعة والإنشاء — فكلاهما على هذه النقطة نفسها.
       console.log(`[reformulate:intent] إخفاق ${PIPELINE_STAGES[0]} — تسري المادة (١٠) بملاحظة تقنية صادقة`);
       sourceNote = INTENT_TECHNICAL_FAILURE_NOTE;
@@ -304,7 +304,7 @@ async function runReformulation(data: z.infer<typeof schema>, apiKey: string): P
     ? languageIssues.map((i) => `- "${i.excerpt ?? ""}" → ${i.suggestion ?? i.message}`).join("\n")
     : "لا توجد ملاحظات لغوية أو إملائية.";
 
-  // ★★ القاعدة المؤسسة (بأمر مالكة المنصة — ممنوع تجاوزها): قواعد السلوك المهني
+  // ★★ القاعدة المؤسسة (بقرار معتمد ملزم — ممنوع تجاوزها): قواعد السلوك المهني
   // واللائحة التنفيذية نقطة الانطلاق لكل مسار. المعيد يقرأ المتن الرسمي كاملاً
   // أولاً قبل أي إعادة صياغة — كما يقرؤه الكاتب في الإنشاء حرفاً بحرف — فلا
   // يُصاغ نص ثم يُحاكَم بما لم يره.
@@ -402,7 +402,7 @@ async function runReformulation(data: z.infer<typeof schema>, apiKey: string): P
     // جولة تحقق أولى عبر محركي الامتثال واللغة
     let verification = await verifySuggestion(suggestedText, context);
 
-    // جولات تصحيحية متعددة حتى النظافة (بقرار مالكة المنصة: نرفع جهد الصياغة لا سقف
+    // جولات تصحيحية متعددة حتى النظافة (بقرار معتمد: نرفع جهد الصياغة لا سقف
     // الفحص). صار المسار خلفياً، فيحتمل عدة جولات كمسار الإنشاء بدل جولة واحدة تستسلم.
     // نقبل نص الجولة فقط إن نظّف أو نقّص الملاحظات (لا نتراجع)، ونتوقف إن لم يتحسّن.
     for (let round = 0; round < 3 && !verification.clean && verification.remainingNotes.length > 0; round++) {

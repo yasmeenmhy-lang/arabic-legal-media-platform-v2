@@ -752,7 +752,7 @@ function ContentPanel({
             </div>
           )}
 
-          {/* بقرار مالكة المنصة: المرئيات تنتقل مع المحتوى إلى الجدولة — تظهر مع تفاصيل كل عنصر مجدول */}
+          {/* بقرار معتمد: المرئيات تنتقل مع المحتوى إلى الجدولة — تظهر مع تفاصيل كل عنصر مجدول */}
           <SavedVisualsGallery visuals={version?.visuals} title="المرئيات المرافقة" compact defaultOpen={false} />
 
           {/* Target date */}
@@ -984,7 +984,7 @@ function DayPanel({
           {/* جدولة محتوى من المستخدم — قائمة بحث سهلة من سجل المحتوى */}
           <div className="mt-5 border-t border-line pt-4">
             <p className="mb-2 text-sm font-semibold text-ink/80">جدولة محتوى لهذا اليوم</p>
-            {/* قائمة منسدلة (بطلب مالكة المنصة) بدل قائمة المحتوى المصفوفة دائماً */}
+            {/* قائمة منسدلة (بطلب معتمد) بدل قائمة المحتوى المصفوفة دائماً */}
             <div className="relative">
               <button
                 type="button"
@@ -1069,7 +1069,7 @@ function SmartPlanPanel({
     return records.find((r) => r.id === id);
   }
 
-  // مرشّح القائمة عبر بطاقات النظرة العامة (بطلب مالكة المنصة: الضغط يحدّد المطلوب فقط)
+  // مرشّح القائمة عبر بطاقات النظرة العامة (بطلب معتمد: الضغط يحدّد المطلوب فقط)
   const [planFilter, setPlanFilter] = useState<"all" | "ready" | "review">("all");
 
   function handleApply() {

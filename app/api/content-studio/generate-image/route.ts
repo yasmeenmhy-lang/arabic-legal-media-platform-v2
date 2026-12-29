@@ -10,7 +10,7 @@ import { pickNoSourceDeclaration } from "@/lib/source-governance";
 // توليد الصور عبر مزودين خارجيين قد يستغرق حتى دقيقة (ثلاث نسخ = أطول قليلاً)
 export const maxDuration = 120;
 
-// ── موجّه الاستوديو رباعي الكتل (بأمر مالكة المنصة) لنموذج توليد الصور ──────────
+// ── موجّه الاستوديو رباعي الكتل (بقرار معتمد ملزم) لنموذج توليد الصور ──────────
 // كتلة جودة ثابتة + توجيه أسلوب متغير + بنية المحتوى من الخطة + النصوص العربية حرفياً.
 // الألوان محكومة بهوية كود المنصات، والوجوه ممنوعة، والعربي يُكتب حرفاً بحرف.
 function buildStudioImagePrompt(
@@ -38,7 +38,7 @@ function buildStudioImagePrompt(
       ].filter(Boolean).join("\n")
     : `Subject: ${fallbackDescription.slice(0, 600)}.`;
 
-  // (٤) النصوص العربية حرفياً — بأمر مالكة المنصة: أقل نص = أقل تشويه. داخل الصورة العنوان
+  // (٤) النصوص العربية حرفياً — بقرار معتمد ملزم: أقل نص = أقل تشويه. داخل الصورة العنوان
   // والعناوين القصيرة فقط؛ التفاصيل الدقيقة (النقاط) تُعرض نصاً في المنشور المرافق لا داخل الصورة.
   const arabicStrings = plan
     ? [plan.title, ...(plan.keySections?.map((s) => s.heading) ?? [])]
@@ -57,7 +57,7 @@ Format: ${dims.label}, Arabic RTL layout.`;
   return [quality, styleBlock, "", structure, "", arabicBlock, "", guards, "", KINGDOM_STYLE_RULE].join("\n");
 }
 
-// ── فحص OCR للعربي داخل الصورة المولّدة (بأمر مالكة المنصة) ────────────────────
+// ── فحص OCR للعربي داخل الصورة المولّدة (بقرار معتمد ملزم) ────────────────────
 // نستخرج النص العربي من الصورة عبر رؤية Claude، ونقارنه بعناوين الخطة المعتمدة؛
 // النسخة التي لا يطابق نصها الخطة تُعلَّم بتحذير أحمر فلا تصل للمستخدم دون إنذار.
 function normalizeAr(s: string): string {
@@ -215,7 +215,7 @@ const PREMIUM_TYPE_STYLE: Record<string, string> = {
   executive: "KPI / report visual: مؤشرات ودوائر نسب وبطاقات أرقام تنفيذية",
   image: "poster/card design: ملصق تصميمي بعناصر نصية ورسومية — ليس صورة فوتوغرافية",
   quote_card: "quote card: بطاقة اقتباس أنيقة بعلامات تنصيص كبيرة — نصان فقط داخل الصورة: العنوان وجملة الاقتباس منسوخين حرفياً بخط كبير؛ لا أي نص آخر إطلاقاً",
-  // بقرار مالكة المنصة: الكاروسيل والستوري بورد يخرجان مرئياً احترافياً من OpenAI افتراضياً —
+  // بقرار معتمد: الكاروسيل والستوري بورد يخرجان مرئياً احترافياً من OpenAI افتراضياً —
   // بمستوى استوديوهات التصميم التحريري (مراجع Pinterest المعتمدة): كثافة تحريرية ورسوم توضيحية غنية
   carousel: "premium editorial carousel sheet, studio-grade Instagram carousel design: sequence of numbered cards laid out on one sheet, each card a rich editorial composition — hand-crafted flat object illustrations and line icons (objects, documents, symbols — strictly no people or faces) integrated into every card, decorative editorial ornaments (frames, ticks, dotted paths), alternating background tones, strong cover card and closing card, a cohesive sophisticated palette freely chosen to best suit the subject, dense but organized like a top design studio template — NOT a plain list of boxes; TEXT: nearly text-free — the ONLY Arabic text is one short cover title (2-4 words); card numbers as Arabic-Indic numerals; every idea expressed through illustration and icons, never through written sentences",
   storyboard: "premium illustrated storyboard sheet, film-production quality: numbered cinematic frames in 16:9 with rich flat illustrations of each scene (environments, props, and objects only — strictly no people, faces, or characters — drawn in an elegant editorial illustration style), scene number badges, duration tags, camera-direction arrows, a winding visual flow connecting frames, decorative editorial ornaments, a sophisticated background and palette freely chosen to best suit the story — like a professional animation studio's illustrated storyboard, NOT plain empty rectangles; TEXT: nearly text-free — the ONLY Arabic text is one short sheet title (2-4 words); frame numbers and durations as numerals; scenes communicate purely through illustration, never through written sentences",
@@ -252,7 +252,7 @@ The result must look like a professional designed visual, not a stock photo.
 Never include, under any circumstance: any invented or fake logo, brand mark, seal, stamp, official/government mark, any entity or organization name, any random foreign/Latin filler text, any watermark, and any source line or footer text not explicitly provided by the user.
 Cultural and professional fit is mandatory — this design is for a Saudi legal platform: never draw pigs in any form, including piggy banks (for savings or money draw a safe, wallet, coin pouch, or coins instead); no dogs, no alcohol, no religious symbols, no statues; ABSOLUTE RULE — never draw people, human faces, human figures, or characters of any kind, not even illustrated/cartoon ones: represent every idea through objects, documents, icons, and symbols only (scales of justice, law book, gavel, contract, shield, clock, checkmark); never the European section sign §.
 الملاءمة الثقافية والمهنية إلزامية: كل عنصر يجب أن يليق بالثقافة السعودية وبمهنة المحاماة — ممنوع الخنزير بكل أشكاله بما فيها حصالة الخنزير (للمال والادخار ارسم خزنة أو محفظة أو عملات)، وممنوع الكلاب والرموز الدينية والتماثيل والمشروبات المحرمة، وممنوع منعاً مطلقاً رسم أي شخص أو وجه أو شخصية بأي أسلوب كان (ولا حتى رسوماً كرتونية) — كل فكرة تُمثَّل بغرض أو وثيقة أو أيقونة أو رمز فقط.`;
-  // قرار حاسم بأمر مالكة المنصة: نماذج صور OpenAI تشوّه العربية دائماً (حتى العنوان)، فالصورة
+  // قرار حاسم بقرار معتمد ملزم: نماذج صور OpenAI تشوّه العربية دائماً (حتى العنوان)، فالصورة
   // الاحترافية تخرج بلا أي نص عربي إطلاقاً — تكوين بصري بالأيقونات فقط، والنصوص كلها مصدرها
   // المرئيات المرسومة (SVG) حيث العربية مثالية. هذا يلغي التشويه من جذره.
   const strictTextRule = `قاعدة النص الحاسمة غير القابلة للتجاوز (النص العربي المرسوم في نماذج الصور يتشوّه دائماً ويسيء لمهنة المحاماة): لا تكتب أي نص عربي داخل الصورة إطلاقاً — لا عنوان، ولا عبارة، ولا تسمية، ولا كلمة واحدة. الصورة تكوين بصري خالص بالأيقونات والرموز والأغراض القانونية فقط، وتُعبّر عن كل المعاني بالرسم لا بالحروف. الأرقام الهندية (١ ٢ ٣ ٤) وحدها مسموحة للتسلسل، متسلسلة كاملة بلا قفز. أي حرف عربي مرسوم يُعدّ خطأً فادحاً.`;
@@ -333,7 +333,7 @@ async function callClaude(
   return payload.content?.find((c) => c.type === "text")?.text?.trim() ?? "";
 }
 
-// بقرار مالكة المنصة: بيانات المرئيات المرسومة (الرسوم البيانية والإنفوغراف والبطاقات)
+// بقرار معتمد: بيانات المرئيات المرسومة (الرسوم البيانية والإنفوغراف والبطاقات)
 // تُستخرج عبر مفتاح OpenAI أولاً، وعند غيابه أو فشله يتولى Claude تلقائياً — لا توقف للمرئيات.
 async function callOpenAIExtractor(maxTokens: number, prompt: string): Promise<string | null> {
   const key = process.env.OPENAI_API_KEY;
@@ -665,7 +665,7 @@ const MM_ACCENTS = BAR_COLORS;
 // أرقام هندية للترقيم التحريري في الراسمات
 const MM_AR = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨"];
 
-// ── المحركات المفعّلة بأمر مالكة المنصة: بطاقة اقتباس، كاروسيل، ستوري بورد، مخطط موشن ──
+// ── المحركات المفعّلة بقرار معتمد ملزم: بطاقة اقتباس، كاروسيل، ستوري بورد، مخطط موشن ──
 
 interface QuoteCardData { title: string; quote: string; attribution?: string; note?: string }
 interface CardsData { title: string; subtitle?: string; cards: { tag: string; heading: string; line1: string; line2?: string; meta?: string }[] }
@@ -692,7 +692,7 @@ function cardsDataPrompt(desc: string, kind: "carousel" | "storyboard" | "motion
 نصوص عربية فصحى موجزة مصقولة. ممنوع: وعود بنتائج، مقارنات، شعارات، أخطاء إملائية.\nقاعدة حاكمة (بأمر مالكة المنصة): أنت تترجم المحتوى أعلاه بصرياً — كل نص ورقم ومادة نظامية في الناتج يجب أن يكون مستخرجاً أو معاد صياغته من المحتوى المعطى حصراً؛ ممنوع اختراع معلومة أو رقم أو مثال أو مادة لم ترد فيه.\n${KINGDOM_STYLE_RULE}`;
 }
 
-// بطاقة الاقتباس — لغة هوية بصرية بمستوى استوديو (مرجعية مالكة المنصة):
+// بطاقة الاقتباس — لغة هوية بصرية بمستوى استوديو (مرجعية معتمدة):
 // عالم لوني واحد ملتزم (أخضر غابي داكن متدرج + ذهبي وحيد)، موتيف حلقات متحدة
 // المركز ينزف خارج اللوحة، شرارة ذهبية، واقتباس أبيض ضخم هو بطل التصميم.
 const DK_BG1 = "#FCFCFD", DK_BG2 = "#F7FDF9", DK_LINE = "#DFF6E7"; // Gray-25 → SA-25، خطوط SA-100
@@ -711,7 +711,7 @@ function renderQuoteCardSvg(d: QuoteCardData): string {
   const X = (t?: string) => (t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const W = 1200;
   const RX = W - 120;
-  // مقاس تكيفي بقرار مالكة المنصة: الاقتباس القصير بطل كبير، والطويل يصغر ويلتف أعرض فلا يتضخم
+  // مقاس تكيفي بقرار معتمد: الاقتباس القصير بطل كبير، والطويل يصغر ويلتف أعرض فلا يتضخم
   const qLen = (d.quote ?? "").length;
   const qFS = qLen > 110 ? 40 : qLen > 70 ? 48 : 58;
   const qWrap = qLen > 110 ? 38 : qLen > 70 ? 32 : 24;
@@ -1421,7 +1421,7 @@ export async function POST(request: Request) {
           rtlArabicNotes: "",
         }
       : null);
-  // ★★ القاعدة المؤسسة (بأمر مالكة المنصة — ممنوع تجاوزها): لا يخرج من المنصة
+  // ★★ القاعدة المؤسسة (بقرار معتمد ملزم — ممنوع تجاوزها): لا يخرج من المنصة
   // نصٌ مخالف لقواعد السلوك المهني واللائحة التنفيذية — حتى داخل المرئيات.
   // بأمر معالجة الفجوات (البند أولاً): كل نص سيُرسم يمر على الحارس المهني
   // الكامل — الفحص الحرفي (الطبقة الأولى) + الفحص الدلالي (الحارس المعتمد
@@ -1501,7 +1501,7 @@ export async function POST(request: Request) {
     : effectiveDescription;
 
   // ════════════════════════════════════════════════════════════════════════
-  // التوجيه الذكي (بقرار مالكة المنصة بعد تجربة فعلية أثبتت تشويه نموذج الصور للعربي الكثيف):
+  // التوجيه الذكي (بقرار معتمد بعد تجربة فعلية أثبتت تشويه نموذج الصور للعربي الكثيف):
   // - الأنواع الغنية بالنص (إنفوجرافيك، بطاقة، كاروسيل، ستوري بورد، موشن، رسم بياني، خريطة
   //   ذهنية) → المحرك المتجهي SVG: عربي مثالي مضمون + قابل للتعديل + تصدير PowerPoint.
   // - صورة الغلاف وحدها (نص قليل) → نموذج الصور بثلاث نسخ: الفن يتألق والنص القليل يُحتمل.

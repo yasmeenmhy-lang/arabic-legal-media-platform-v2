@@ -9,7 +9,7 @@ import { completeJob, createJob, failJob, jobsDb, setJobStage } from "@/lib/cont
 import { runWithCostMeter, meterCostUsd, currentMeter } from "@/lib/cost-meter";
 import { ledgerDb, deductUsd } from "@/lib/cost-ledger";
 
-// التحليل كمهمة خلفية — بقرار مالكة المنصة: لا يلزم البقاء في الصفحة كي لا يتوقف
+// التحليل كمهمة خلفية — بقرار معتمد: لا يلزم البقاء في الصفحة كي لا يتوقف
 // التحليل ولا تضيع نتيجته. نفس منطق مهام الإنشاء الخلفية تماماً (waitUntil + جدول
 // content_jobs المشترك)، بحيث لو غادرت المستخدمة الصفحة يكمل الخادم التحليل، وعند
 // العودة يُستأنف الاستطلاع تلقائياً وتظهر النتيجة كأن شيئاً لم يحدث.
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     const jobId = crypto.randomUUID();
     await createJob(sql, jobId);
     const work = (async () => {
-      // عدّاد التكلفة الداخلي (لمالكة المنصة وحدها) — قياس صرف لا يمسّ التحليل
+      // عدّاد التكلفة الداخلي (لحساب المدير وحده) — قياس صرف لا يمسّ التحليل
       await runWithCostMeter(async () => {
       const settleCost = async (): Promise<number> => {
         const m = currentMeter();

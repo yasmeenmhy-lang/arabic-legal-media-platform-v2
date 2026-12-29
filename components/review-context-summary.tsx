@@ -80,7 +80,7 @@ export function saveLatestReviewSnapshot(review: ReviewResult) {
   const context: StoredReviewContext = {
     ...review.reviewContext,
     riskLevel: review.riskLevel,
-    // الامتثال وجاهزية النشر أحكام مباشرة لا نسب مئوية — بقرار مالكة المنصة
+    // الامتثال وجاهزية النشر أحكام مباشرة لا نسب مئوية — بقرار معتمد
     isCompliant: review.findings.length === 0,
     readinessLevel: review.readinessDecision.level
   };

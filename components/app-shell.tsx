@@ -9,7 +9,7 @@ import { adminNavItems, navItems, platformTitle } from "@/lib/navigation";
 // شريط تنقّل سفلي للجوال فقط (تجربة الجوال) — يعيد استخدام المسارات الفعلية،
 // و«المزيد» يفتح القائمة الجانبية القائمة. الحاسوب لا يتأثر (sm:hidden).
 // الاستوديو في الوسط بزر بارز مرتفع (تجربة الجوال)
-// بقرار مالكة المنصة: «المزيد» في أول الشريط (أقصى اليمين) و«السجل» في آخره
+// بقرار معتمد: «المزيد» في أول الشريط (أقصى اليمين) و«السجل» في آخره
 const bottomTabs = [
   { title: "التحليل", href: "/analysis", icon: FileCheck2, primary: false, soon: false },
   { title: "مركز المحتوى", href: "/content-center", icon: Sparkles, primary: true, soon: false },
@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    // خلفية الصفحة Gray 100 بدل Gray 25 (بقرار مالكة المنصة: تخفيف حدة الأبيض) —
+    // خلفية الصفحة Gray 100 بدل Gray 25 (بقرار معتمد: تخفيف حدة الأبيض) —
     // البطاقات تبقى بيضاء فتنفصل عن الخلفية بدل أن يذوب كل شيء في بحر أبيض واحد.
     // التغيير على خلفية الصفحة وحدها؛ سائر استعمالات bg-paper (الأسطح الداخلية
     // وحالات التمرير) باقية كما هي بلا مساس.
@@ -156,7 +156,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
-            {/* ★ بنود إدارة المنصة (بقرار مالكة المنصة): لحساب المدير حصراً — الحسابات الأخرى لا ترى شيئاً */}
+            {/* ★ بنود إدارة المنصة (بقرار معتمد): لحساب المدير حصراً — الحسابات الأخرى لا ترى شيئاً */}
             {role === "admin" ? (
               <div className="mt-4 border-t border-line pt-4">
                 <p className="mb-2 px-3 text-[11px] font-semibold leading-4 text-ink/45">إدارة المنصة</p>

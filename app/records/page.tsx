@@ -188,7 +188,7 @@ export default function ContentManagementPage() {
   const [loaded, setLoaded] = useState(false);
   // حالة المزامنة السحابية — يراها المستخدم فيعرف أن سجله محفوظ ومتاح على أجهزته
   const [syncState, setSyncState] = useState<"synced" | "offline" | "signedout" | "unknown">("unknown");
-  // تصدير/استيراد السجل — بقرار مالكة المنصة: النقل الآمن بين المتصفحات والعناوين
+  // تصدير/استيراد السجل — بقرار معتمد: النقل الآمن بين المتصفحات والعناوين
   const importInputRef = useRef<HTMLInputElement>(null);
   const [transferMsg, setTransferMsg] = useState("");
 
@@ -236,7 +236,7 @@ export default function ContentManagementPage() {
     drafts: records.filter((item) => item.status !== "معتمد").length
   }), [records]);
 
-  // تفصيل الإجمالي بحسب المسار الذي دخل منه المحتوى (بطلب مالكة المنصة):
+  // تفصيل الإجمالي بحسب المسار الذي دخل منه المحتوى (بطلب معتمد):
   // مسار المراجعة يسم نسخته «نص للمراجعة» لأن نوعه لا يختاره المستخدم، وما عداه
   // أتى من مسار الإنشاء بنوعه المختار. فالتمييز من بيانات السجل نفسها بلا حقل جديد.
   const pathCounts = useMemo(() => {
@@ -270,7 +270,7 @@ export default function ContentManagementPage() {
     const allChannelNames = [...PUBLISH_CHANNELS];
     for (const [label] of usedByChannel) if (!allChannelNames.includes(label)) allChannelNames.push(label);
     // الترتيب بالأكثر أولاً، و«الموقع الإلكتروني» آخر الصف دائماً مهما كان عدده
-    // (بقرار مالكة المنصة): هو قناة الناشر نفسه لا منصة تواصل، فموضعه بعدها.
+    // (بقرار معتمد): هو قناة الناشر نفسه لا منصة تواصل، فموضعه بعدها.
     const SITE = "الموقع الإلكتروني";
     const byChannel = allChannelNames
       .map((label) => [label, usedMap.get(label) ?? 0] as [string, number])
@@ -533,7 +533,7 @@ export default function ContentManagementPage() {
                 <p className="records-total-sub font-normal text-white/70">جميع المحتويات المحفوظة في السجل</p>
               </div>
             </div>
-            {/* تفصيل الإجمالي بمساره — تحت بطاقة الإجمالي مباشرةً (بطلب مالكة المنصة) */}
+            {/* تفصيل الإجمالي بمساره — تحت بطاقة الإجمالي مباشرةً (بطلب معتمد) */}
             <StatCard
               value={pathCounts.review}
               label="نصوص المراجعة"
@@ -604,7 +604,7 @@ export default function ContentManagementPage() {
         </div>
       )}
 
-      {/* بقرار مالكة المنصة: تصدير/استيراد السجل — نقل آمن بين المتصفحات والعناوين بلا فقدان */}
+      {/* بقرار معتمد: تصدير/استيراد السجل — نقل آمن بين المتصفحات والعناوين بلا فقدان */}
       <div className="records-backup-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white p-4 shadow-sm">
         <div>
           <p className="text-sm font-semibold text-ink">نسخة احتياطية من السجل</p>

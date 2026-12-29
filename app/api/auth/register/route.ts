@@ -6,7 +6,7 @@ import { countPendingUsers, createUser, findUserByUsername } from "@/lib/access-
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// التسجيل الذاتي — بقرار مالكة المنصة: المستخدم يسجل لنفسه (اسم + رمز يختارهما)،
+// التسجيل الذاتي — بقرار معتمد: المستخدم يسجل لنفسه (اسم + رمز يختارهما)،
 // والحساب يبقى «بانتظار الموافقة» ولا يستطيع الدخول حتى تعتمده الأدمن من لوحتها.
 
 const attempts = new Map<string, { count: number; resetAt: number }>();
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "محاولات كثيرة — انتظر عشر دقائق ثم أعد المحاولة." }, { status: 429 });
   }
 
-  // بقرار مالكة المنصة: التسجيل بالاسم والرمز فقط — أُلغي حقل البريد الإلكتروني
+  // بقرار معتمد: التسجيل بالاسم والرمز فقط — أُلغي حقل البريد الإلكتروني
   const body = (await request.json().catch(() => null)) as { username?: string; code?: string } | null;
   const username = (body?.username ?? "").trim();
   const code = body?.code ?? "";
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     const existing = await findUserByUsername(username);
     if (existing) return NextResponse.json({ error: "اسم المستخدم مستخدم من قبل — اختر اسماً آخر." }, { status: 409 });
     const passwordHash = await bcrypt.hash(code, 10);
-    // بقرار مالكة المنصة: التسجيل يفعّل الحساب فوراً بلا موافقة مسبقة —
+    // بقرار معتمد: التسجيل يفعّل الحساب فوراً بلا موافقة مسبقة —
     // وتبقى السيطرة الكاملة لها من اللوحة: تعطيل أي حساب وإنهاء جلساته بضغطة
     await createUser({ id: `u_${newSessionId()}`, username, passwordHash, status: "active" });
     return NextResponse.json({

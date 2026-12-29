@@ -151,7 +151,7 @@ export default function SocialMediaPage() {
       publicationDecision: selected.version.analysis?.publicationDecision,
       channels: selected.version.analysis?.channelRecommendations,
       references: selected.version.references,
-      // بقرار مالكة المنصة: المرئيات تنتقل مع المحتوى — الحزمة تشملها كاملة
+      // بقرار معتمد: المرئيات تنتقل مع المحتوى — الحزمة تشملها كاملة
       visuals: (selected.version.visuals ?? []).map((v) => ({
         visualType: v.visualType,
         visualTypeLabel: v.visualTypeLabel,
@@ -249,7 +249,7 @@ export default function SocialMediaPage() {
               {approvedItems.map(({ record, version }) => <option key={record.id} value={record.id}>{record.title} — الإصدار {version.version}</option>)}
             </select>
             <div className="mt-4 rounded-lg bg-paper p-4 leading-8">{body}</div>
-            {/* بقرار مالكة المنصة: المرئيات المحفوظة تنتقل مع المحتوى إلى النشر — تُعرض وتُنزَّل بجانب النص */}
+            {/* بقرار معتمد: المرئيات المحفوظة تنتقل مع المحتوى إلى النشر — تُعرض وتُنزَّل بجانب النص */}
             <div className="mt-4">
               <SavedVisualsGallery visuals={selected?.version.visuals} title="المرئيات المرافقة للنسخة المعتمدة" withDownload />
             </div>

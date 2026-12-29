@@ -120,7 +120,7 @@ export function normalizeReviewResult(review: ReviewResult): ReviewResult {
         }
         return gate;
       });
-      // ★ الإرشادية تُعرض ولا تُسقط الجاهزية (بقرار مالكة المنصة)
+      // ★ الإرشادية تُعرض ولا تُسقط الجاهزية (بقرار معتمد)
       const allPassed = gates.filter((gate) => !gate.advisory).every((gate) => gate.passed);
       publishingReadinessExplanation = {
         ...storedReadiness,

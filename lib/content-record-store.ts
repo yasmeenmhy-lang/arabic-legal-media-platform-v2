@@ -38,7 +38,7 @@ export type ContentAction = {
   details?: string;
 };
 
-// مرئي محفوظ مع الإصدار — بقرار مالكة المنصة: الرسومات والمحتوى البصري ينتقلان مع المحتوى
+// مرئي محفوظ مع الإصدار — بقرار معتمد: الرسومات والمحتوى البصري ينتقلان مع المحتوى
 // ويُحفظان في السجل فلا يختفيان عند مغادرة الصفحة
 export type StoredVisual = {
   id: string;
@@ -76,10 +76,10 @@ export type StoredContentVersion = {
   analysis?: ReviewResult;
   references: ProfessionalOfficialReference[];
   // المصادر الموثوقة التي جلبها البحث الحي عند الإنشاء أو إعادة الصياغة —
-  // بقرار مالكة المنصة تنتقل مع المحتوى إلى التحليل التفصيلي، فيراها المحامي
+  // بقرار معتمد تنتقل مع المحتوى إلى التحليل التفصيلي، فيراها المحامي
   // مثبتة مع نتيجته. كانت تُعرض في الاستديو فقط وتضيع بمغادرة الصفحة.
   webSources?: { title: string; url: string }[];
-  // ★ سجل حوكمة المصادر للنسخة (بقرار مالكة المنصة في المراجعة قبل النشر):
+  // ★ سجل حوكمة المصادر للنسخة (بقرار معتمد في المراجعة قبل النشر):
   // تصريح المادة (١٠) وسياق إنفاذها يُحفظان مع النسخة فلا يضيع سياق المصارحة
   // عند فتحها لاحقاً — يظهر التصريح عند الفتح والمراجعة والتقرير والتصدير
   // بوصفه ملاحظة مرافقة لا جزءاً من متن المحتوى.
@@ -200,7 +200,7 @@ function normalizeStoredRecords(value: unknown): StoredContentRecord[] {
   });
 }
 
-// ── تصدير/استيراد السجل — بقرار مالكة المنصة: نقل السجل بين المتصفحات والعناوين بلا فقدان ──
+// ── تصدير/استيراد السجل — بقرار معتمد: نقل السجل بين المتصفحات والعناوين بلا فقدان ──
 
 export type RecordsExportPayload = {
   format: "lawyer-media-records";
@@ -313,7 +313,7 @@ export function saveContentRecords(records: StoredContentRecord[]) {
       }
       try { writeRecords(key, records); saved = true; } catch { /* واصل */ }
     }
-    // ملاحظة معمارية بأمر مالكة المنصة: تجريد النسخ من أحكامها ممنوع — النسخة بلا
+    // ملاحظة معمارية بقرار معتمد ملزم: تجريد النسخ من أحكامها ممنوع — النسخة بلا
     // حكمها تُفتح لاحقاً فتُعاد للحكم من جديد وحكم النموذج متقلب فيخترع ملاحظات على
     // نص كان نظيفاً (الحكم يسافر مع النص دائماً). عند الضيق: إسقاط سجل كامل أولى —
     // نسخته السحابية تعود كاملة بحكمها، بينما الحكم المجرّد محلياً لا يعود.
@@ -331,7 +331,7 @@ export function saveContentRecords(records: StoredContentRecord[]) {
     }
   }
   window.dispatchEvent(new Event("lawyer-media:records-updated"));
-  // إشعار طبقة المزامنة السحابية — بأمر مالكة المنصة: الحساب يرى سجله على كل الأجهزة
+  // إشعار طبقة المزامنة السحابية — بقرار معتمد ملزم: الحساب يرى سجله على كل الأجهزة
   try { window.dispatchEvent(new CustomEvent("lm-records-changed")); } catch { /* بيئة بلا نافذة */ }
 }
 
@@ -391,7 +391,7 @@ type StoredContextExtras = {
 // يطبّق حقول السياق الإضافية على إصدار مخزَّن — مصدر واحد للحفظ يمنع نسيان أي حقل
 function applyContextExtras(version: StoredContentVersion, extras: StoredContextExtras) {
   if (extras.topic !== undefined) version.topic = extras.topic;
-  // ★ المراجع لا تختفي (بقرار مالكة المنصة): تُدمج مع المحفوظ ولا تُستبدل به،
+  // ★ المراجع لا تختفي (بقرار معتمد): تُدمج مع المحفوظ ولا تُستبدل به،
   // فلا يمحو حفظٌ لاحقٌ بلا مصادر ما سبق حفظه من مصادر استند إليها النص.
   if (extras.webSources !== undefined && extras.webSources.length > 0) {
     const merged = [...(version.webSources ?? [])];
@@ -450,7 +450,7 @@ export function saveContentDraft(input: {
       createdAt: timestamp,
       updatedAt: timestamp,
       references: [],
-      // بقرار مالكة المنصة: المرئيات تنتقل مع المحتوى — الإصدار الجديد يرث مرئيات سابقه
+      // بقرار معتمد: المرئيات تنتقل مع المحتوى — الإصدار الجديد يرث مرئيات سابقه
       visuals: current.visuals?.length ? [...current.visuals] : undefined
     };
     record.versions.push(version);
@@ -529,7 +529,7 @@ export function upsertAnalyzedVersion(input: {
   let version = record.versions.find((item) => item.version === record!.currentVersion);
   const approvedCurrentWasEdited = Boolean(version?.approvedAt && version.body !== input.body);
   if (!version || approvedCurrentWasEdited) {
-    // بقرار مالكة المنصة: المرئيات تنتقل مع المحتوى — الإصدار الجديد يرث مرئيات سابقه فلا تختفي
+    // بقرار معتمد: المرئيات تنتقل مع المحتوى — الإصدار الجديد يرث مرئيات سابقه فلا تختفي
     const inheritedVisuals = version?.visuals?.length ? [...version.visuals] : undefined;
     const nextVersion = record.versions.length ? Math.max(...record.versions.map((item) => item.version)) + 1 : 1;
     version = {
@@ -598,14 +598,14 @@ export function upsertAnalyzedVersion(input: {
   return { record, version };
 }
 
-// المقياس الواحد لحواجز الاعتماد — بأمر مالكة المنصة: زر الاعتماد وسطر «الجاهزية»
+// المقياس الواحد لحواجز الاعتماد — بقرار معتمد ملزم: زر الاعتماد وسطر «الجاهزية»
 // وأي عرض آخر يقرؤون من هذه الدالة وحدها، فلا يظهر «جاهزة — لا حواجز» مع «تعذر
 // الاعتماد» معاً أبداً. القائمة الفارغة = يجوز الاعتماد.
 export function approvalBarriers(version: StoredContentVersion | undefined): string[] {
   if (!version?.analysis) return ["لا يوجد تحليل محفوظ لهذه النسخة — أعد التحليل أولاً"];
   const barriers: string[] = [];
   if (version.analysis.findings.some((finding) => !finding.resolved)) barriers.push("ملاحظات امتثالية لم تُعالج بعد");
-  // ★ اللغة والأسلوب لا يحجبان الاعتماد (بقرار مالكة المنصة) — ملاحظات تُعرض،
+  // ★ اللغة والأسلوب لا يحجبان الاعتماد (بقرار معتمد) — ملاحظات تُعرض،
   // والمحامي يُقرّ وينشر تحت مسؤوليته النظامية والمهنية.
   if (["بالغ", "حرج", "مرتفع"].includes(version.analysis.riskLevel)) barriers.push("مستوى المخاطر مرتفع");
   return barriers;
@@ -680,7 +680,7 @@ export function attachVisualsToVersion(
   }
 }
 
-// تعديل مرئي محفوظ داخل إصدار — بأمر مالكة المنصة: المستخدم مسؤول عن محتواه فله
+// تعديل مرئي محفوظ داخل إصدار — بقرار معتمد ملزم: المستخدم مسؤول عن محتواه فله
 // الصلاحية الكاملة لتحرير نصوص المرئي المحفوظ أو تسميته. يُحدَّث SVG و/أو التسمية
 // ويُبصم الوقت فتلتقطه المزامنة السحابية وتنشره على كل الأجهزة.
 export function updateVersionVisual(

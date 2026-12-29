@@ -3,7 +3,7 @@ import { deleteJob, getJob, jobsDb } from "@/lib/content-jobs";
 import { readSessionFromCookies } from "@/lib/access-auth";
 import { getBalanceUsd, ledgerDb } from "@/lib/cost-ledger";
 
-// عدّاد التكلفة الداخلي — يظهر لمالكة المنصة (دور admin) وحدها، لا لمستخدمي المنصة
+// عدّاد التكلفة الداخلي — يظهر لحساب المدير (دور admin) وحده، لا لمستخدمي المنصة
 async function ownerCostFields(costUsd: number | null | undefined) {
   try {
     if (readSessionFromCookies()?.role !== "admin") return {};
@@ -17,7 +17,7 @@ async function ownerCostFields(costUsd: number | null | undefined) {
 }
 
 // متابعة مهمة تحليل خلفية — الواجهة تستطلع حتى تكتمل، وتُقرّ بالاستلام فيُحذف الصف
-// (الجدول ممر تسليم مؤقت، لا مخزن نتائج — خصوصية بقرار مالكة المنصة).
+// (الجدول ممر تسليم مؤقت، لا مخزن نتائج — خصوصية بقرار معتمد).
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const id = url.searchParams.get("id") ?? "";

@@ -6,7 +6,7 @@ import { readSessionFromCookies } from "@/lib/access-auth";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// تسجيل واقعة الإقرار قبل النشر — سند إثباتي دائم (بقرار مالكة المنصة).
+// تسجيل واقعة الإقرار قبل النشر — سند إثباتي دائم (بقرار معتمد).
 // هوية المُقِرّ تُؤخذ من الجلسة المُوثَّقة (لا من قيمة يرسلها العميل، فلا تُنتحل).
 const schema = z.object({
   contentId: z.string().max(200).optional(),
