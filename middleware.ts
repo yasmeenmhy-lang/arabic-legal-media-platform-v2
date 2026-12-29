@@ -61,7 +61,7 @@ export async function middleware(request: NextRequest) {
         url.search = "";
         return NextResponse.redirect(url);
       }
-      // لوحة إدارة الوصول وواجهاتها للأدمن حصراً — محاولة مستخدم عادي تُمنع ويُعاد توجيهه
+      // لوحة إدارة الوصول وواجهاتها للمدير حصراً — محاولة مستخدم عادي تُمنع ويُعاد توجيهه
       const adminOnly = pathname.startsWith("/admin/access") || pathname.startsWith("/api/access-admin");
       if (adminOnly && session.role !== "admin") {
         if (isApi) return NextResponse.json({ error: "غير مصرح" }, { status: 403 });

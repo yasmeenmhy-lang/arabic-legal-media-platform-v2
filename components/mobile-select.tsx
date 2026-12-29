@@ -34,7 +34,7 @@ export function MobileSelect({ value, onChange, placeholder, emptyLabel, options
   );
 }
 
-// القناة تحتاج شعار ملوّناً + اسماً (القائمة الأصلية لا تعرض أيقونات) — قائمة مخصّصة للجوال
+// القناة تحتاج شعاراً ملوّناً + اسماً (القائمة الأصلية لا تعرض أيقونات) — قائمة مخصّصة للجوال
 const channelBrand: Record<string, { icon: (p: { size?: number; className?: string }) => JSX.Element; color: string }> = {
   LinkedIn: { icon: LinkedInIcon, color: "text-[#0A66C2]" },
   X: { icon: XIcon, color: "text-black" },

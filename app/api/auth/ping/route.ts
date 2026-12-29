@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   const session = readSessionFromCookies();
   if (!session) return NextResponse.json({ error: "انتهت الجلسة" }, { status: 401 });
 
-  // جلسة أدمن بلا قاعدة بيانات (مرحلة التهيئة): صالحة بتوقيعها
+  // جلسة مدير بلا قاعدة بيانات (مرحلة التهيئة): صالحة بتوقيعها
   if (session.sessionId.startsWith(ENV_ADMIN_SESSION_PREFIX) || !isDatabaseConfigured()) {
     return NextResponse.json({ ok: true });
   }

@@ -86,7 +86,7 @@ export function StudioResultsDashboard({ review, text, visuals = [], onEdit, onS
     <section aria-labelledby="studio-results-title" className="space-y-5">
       <div className={`grid items-stretch gap-4 ${visuals.length ? "lg:grid-cols-2" : ""}`}>
         <Panel>
-          {/* نص المحتوى أوكورديون مغلق — هذه شاشة استعراض، فالمؤشرات هي المقدَّمة */}
+          {/* نص المحتوى قائمة مطوية مغلقة — هذه شاشة استعراض، فالمؤشرات هي المقدَّمة */}
           <details className="group">
             <summary className="cursor-pointer list-none focus-ring">
               <div className="flex items-center justify-between gap-2 text-sm font-semibold text-ink">

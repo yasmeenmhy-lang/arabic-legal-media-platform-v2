@@ -12,7 +12,7 @@ export function GET() {
   return new Response(favicon, {
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",
-      // ذاكرة التخزين المؤقت قصير مع إعادة تحقق: يمنع بقاء الأيقونة القديمة عالقة عند أي تحديث
+      // تخزين مؤقت قصير مع إعادة تحقق: يمنع بقاء الأيقونة القديمة عالقة عند أي تحديث
       "Cache-Control": "public, max-age=3600, must-revalidate"
     }
   });

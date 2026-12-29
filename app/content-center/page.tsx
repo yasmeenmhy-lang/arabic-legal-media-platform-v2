@@ -1281,7 +1281,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
         }),
       });
       // الوضع الأساسي: الخادم يرد فوراً برقم مهمة خلفية — نحفظه ونستطلع حتى تكتمل،
-      // ولو غادرتِ الصفحة تستمر المهمة في الخادم ويُستأنف التتبع عند العودة.
+      // ولو غادر المستخدم الصفحة تستمر المهمة في الخادم ويُستأنف التتبع عند العودة.
       let data: { text?: string; error?: string; truncated?: boolean; review?: ReviewResult; sources?: Source[]; sourceNote?: string } = {};
       const contentType = res.headers.get("content-type") ?? "";
       if (contentType.includes("application/json")) {
@@ -1372,8 +1372,8 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
     let pending: { jobId?: string; at?: number; contentId?: string; body?: string; contentType?: ContentKind; contentTypeLabel?: string; channel?: string; audience?: string; purpose?: string; specialty?: string; charLimit?: number | null; adCta?: string; adStyle?: string; scriptDuration?: string; scriptStyle?: string; articleLength?: string; webSources?: { title: string; url: string }[]; sourceGovernance?: StoredContentVersion["sourceGovernance"]; sourceDossier?: SourceDossier } | null = null;
     try { pending = JSON.parse(raw); } catch { /* قيمة تالفة */ }
     if (!pending?.jobId) {
-      // سجل مُسبق بلا رقم مهمة: خرجت المستخدمة قبل وصول الرد — النص يُستعاد بدل أن
-      // يُرمى (الثغرة التي مرصودة: الخروج وقت التحليل كان يُضيع المحتوى).
+      // سجل مُسبق بلا رقم مهمة: خرج المستخدم قبل وصول الرد — النص يُستعاد بدل أن
+      // يُرمى (الثغرة المرصودة: الخروج وقت التحليل كان يُضيع المحتوى).
       const fresh = (pending?.at ?? 0) > 0 && Date.now() - (pending?.at ?? 0) < 24 * 60 * 60 * 1000;
       if (pending?.body && fresh) {
         setPath("review");
@@ -1401,7 +1401,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
       return;
     }
     // استعادة كاملة ومتماسكة لسياق المهمة المعلّقة نفسها — لا يكفي عرض نتيجتها فوق أياً
-    // كان النص المعروض حالياً (قد يكون نصاً آخر غير مرتبط كتبته المستخدمة لتوّها)، فتظهر
+    // كان النص المعروض حالياً (قد يكون نصاً آخر غير مرتبط كتبه المستخدم لتوّه)، فتظهر
     // نتيجة تحليل لا تطابق النص المعروض. الاستئناف يُبدّل العرض بالكامل لسياق تلك المهمة.
     const requestId = ++reviewRequestIdRef.current;
     setPath("review");
@@ -1748,7 +1748,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
       if (contentId) {
         // محتوى محلَّل مسبقاً محفوظ أصلاً تلقائياً لحظة اكتمال التحليل — لا داعي
         // لطردها من شاشة النتائج بالانتقال للسجل؛ يكفي إلحاق مرئيات الجلسة وتأكيد
-        // الحفظ في مكانها (زر «التحليل التفصيلي» موجود لمن تريد الانتقال فعلاً)
+        // الحفظ في مكانها (زر «التحليل التفصيلي» موجود لمن يريد الانتقال فعلاً)
         visuals.forEach((visual) => persistVisualToRecord(visual));
         const record = loadContentRecords().find((item) => item.id === contentId);
         if (record) setActiveContentSelection(contentId, record.currentVersion);
@@ -2302,7 +2302,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
     });
   }
 
-  // كاروسيل/ستوري بورد/موشن: شريحة غلاف + شريحة مستقلة لكل بطاقة — جاهزة للنشر المتتابع
+  // الشرائح المتتابعة/لوحة المشاهد/الرسوم المتحركة: شريحة غلاف + شريحة مستقلة لكل بطاقة — جاهزة للنشر المتتابع
   function buildCardsSlides(pptx: any, v: Extract<VisualStructure, { type: "carousel" | "storyboard" | "motion_script" }>) {
     const cover = pptx.addSlide();
     cover.background = { color: PPT.palmDeep };
@@ -2697,7 +2697,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           title="إطار المحتوى"
         />
 
-        {/* بقرار معتمد: السياق قائمة مطوية يُطوى تلقائياً عند عرض النتائج (نص مُنشأ
+        {/* بقرار معتمد: السياق قائمة مطوية تُطوى تلقائياً عند عرض النتائج (نص مُنشأ
             أو مراجعة جاهزة) فلا يشغل مساحة فوق المحتوى — ويبقى مفتوحاً أثناء الإدخال */}
         <details open={!review && !generatedText} className="group">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg border border-line bg-paper px-4 py-3 text-sm font-semibold text-ink focus-ring">
@@ -4149,7 +4149,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
                 <p className="rounded-lg bg-paper px-3 py-2 text-xs font-semibold text-ink/70">
                   الناتج المحدد للتوليد: {(() => {
                     const sel = visualOutputs.options.find((o) => (vtOutputChoice ? o.key === vtOutputChoice : o.engine === vtType));
-                    const base = sel?.label ?? (vtType === "chart" ? "رسم بياني" : vtType === "mindmap" ? "خريطة ذهنية" : vtType === "image" ? "صورة" : vtType === "quote_card" ? "بطاقة اقتباس" : vtType === "carousel" ? "كاروسيل" : vtType === "storyboard" ? "ستوري بورد" : vtType === "motion_script" ? "مخطط موشن" : "إنفوغراف");
+                    const base = sel?.label ?? (vtType === "chart" ? "رسم بياني" : vtType === "mindmap" ? "خريطة ذهنية" : vtType === "image" ? "صورة" : vtType === "quote_card" ? "بطاقة اقتباس" : vtType === "carousel" ? "شرائح متتابعة" : vtType === "storyboard" ? "لوحة المشاهد" : vtType === "motion_script" ? "مخطط رسوم متحركة" : "إنفوغراف");
                     return `${base}${vtType === "chart" && vtChartType ? ` (${vtChartType})` : ""}`;
                   })()} — وضع الإخراج: {vtOutputMode === "editable_svg" ? "SVG قابل للتعديل" : vtOutputMode === "premium_image" ? "مرئي احترافي بالذكاء الاصطناعي" : "الاثنان معًا (SVG + مرئي احترافي)"}
                 </p>
@@ -4188,7 +4188,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
                   {vtPlanCollapsed ? (
                     <p className="text-sm leading-7 text-ink/75">
                       <span className="font-medium">{vtPlan.title}</span> · {vtPlan.centralMessage} ·{" "}
-                      {vtPlan.recommendedOutputFormat === "mindmap" ? "خريطة ذهنية" : vtPlan.recommendedOutputFormat === "chart" ? "رسم بياني" : vtPlan.recommendedOutputFormat === "image" ? "صورة" : vtPlan.recommendedOutputFormat === "quote_card" ? "بطاقة اقتباس" : vtPlan.recommendedOutputFormat === "carousel" ? "كاروسيل" : vtPlan.recommendedOutputFormat === "storyboard" ? "ستوري بورد" : vtPlan.recommendedOutputFormat === "motion_script" ? "مخطط موشن" : "إنفوغراف"} · {vtPlan.layoutStrategy}
+                      {vtPlan.recommendedOutputFormat === "mindmap" ? "خريطة ذهنية" : vtPlan.recommendedOutputFormat === "chart" ? "رسم بياني" : vtPlan.recommendedOutputFormat === "image" ? "صورة" : vtPlan.recommendedOutputFormat === "quote_card" ? "بطاقة اقتباس" : vtPlan.recommendedOutputFormat === "carousel" ? "شرائح متتابعة" : vtPlan.recommendedOutputFormat === "storyboard" ? "لوحة المشاهد" : vtPlan.recommendedOutputFormat === "motion_script" ? "مخطط رسوم متحركة" : "إنفوغراف"} · {vtPlan.layoutStrategy}
                     </p>
                   ) : (() => {
                     const ro = !vtPlanEditing;
@@ -4209,7 +4209,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
                           <label className="block"><span className="text-xs text-ink/55">نوع المخرج</span>
                             <select disabled={ro} className={inp} value={vtPlan.recommendedOutputFormat}
                               onChange={(e) => patchPlan({ recommendedOutputFormat: e.target.value as VisualPlan["recommendedOutputFormat"] })}>
-                              {["infographic", "chart", "mindmap", "image", "quote_card", "carousel", "storyboard", "motion_script"].map((o) => <option key={o} value={o}>{o === "infographic" ? "إنفوغراف" : o === "chart" ? "رسم بياني" : o === "mindmap" ? "خريطة ذهنية" : o === "image" ? "صورة" : o === "quote_card" ? "بطاقة اقتباس" : o === "carousel" ? "كاروسيل" : o === "storyboard" ? "ستوري بورد" : "مخطط موشن"}</option>)}
+                              {["infographic", "chart", "mindmap", "image", "quote_card", "carousel", "storyboard", "motion_script"].map((o) => <option key={o} value={o}>{o === "infographic" ? "إنفوغراف" : o === "chart" ? "رسم بياني" : o === "mindmap" ? "خريطة ذهنية" : o === "image" ? "صورة" : o === "quote_card" ? "بطاقة اقتباس" : o === "carousel" ? "شرائح متتابعة" : o === "storyboard" ? "لوحة المشاهد" : "مخطط رسوم متحركة"}</option>)}
                             </select></label>
                           <label className="block"><span className="text-xs text-ink/55">النمط البصري</span>
                             <select disabled={ro} className={inp} value={vtPlan.visualStyle}
@@ -4921,7 +4921,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
           </div>
 
           {/* الشريط الجانبي الأيسر — الحاسب فقط (lg+): ملخّص ثابت للتوصية والمؤشرات بجانب المحتوى.
-              إضافة لا حذف؛ التفاصيل الكاملة تبقى في المنتصف، والجوال لا يظهر هذا الريل. */}
+              إضافة لا حذف؛ التفاصيل الكاملة تبقى في المنتصف، والجوال لا يُظهر هذا الشريط الجانبي. */}
           <aside className="hidden space-y-4 lg:sticky lg:top-20 lg:block">
             <Panel className={`border-t-4 shadow-md ${
               review.publicationDecision.outcome === "RECOMMENDED"

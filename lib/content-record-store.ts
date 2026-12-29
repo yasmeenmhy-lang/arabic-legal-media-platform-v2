@@ -3,7 +3,7 @@
 import { compressToUTF16, decompressFromUTF16 } from "lz-string";
 import type { SourceDossier } from "@/lib/source-dossier";
 import type { ContentKind, ProfessionalOfficialReference, ReviewResult } from "@/lib/types";
-import { adoptLegacyKey, scopedKey } from "@/lib/user-scope";
+import { adoptLegacyKey, getSessionUser, scopedKey } from "@/lib/user-scope";
 
 // عنوان موجز لكل محتوى — موضوع قصير كامل مشتقّ من مطلع النص، لا مقطعٌ مقصوص في منتصف
 // كلمة. يُؤخذ أول جملة كاملة، فإن طالت فأول كلماتها دون قطع كلمة ولا نقاط معلّقة.
@@ -26,6 +26,8 @@ export function deriveContentTitle(body: string): string {
 export const CONTENT_RECORDS_KEY = "lawyer-media:content-records:v2";
 export const ACTIVE_CONTENT_KEY = "lawyer-media:active-content";
 export const DEMO_USER_NAME = "حساب تجريبي";
+// اسم منفّذ الإجراء في سجل الأعمال: الحساب الداخل فعلاً، والتجريبي عند غيابه
+const actorName = () => getSessionUser() || DEMO_USER_NAME;
 
 export type ContentAction = {
   id: string;
@@ -477,7 +479,7 @@ export function saveContentDraft(input: {
     id: makeId("action"),
     action: current.approvedAt ? "EDITED" : "SAVED",
     label: current.approvedAt ? "إنشاء إصدار جديد من محتوى معتمد" : "حفظ تعديلات المسودة",
-    actor: DEMO_USER_NAME,
+    actor: actorName(),
     at: timestamp,
     fromStatus: previousStatus,
     toStatus: "مسودة",
@@ -515,7 +517,7 @@ export function upsertAnalyzedVersion(input: {
         id: makeId("action"),
         action: "CREATED",
         label: "إنشاء المحتوى",
-        actor: DEMO_USER_NAME,
+        actor: actorName(),
         at: timestamp,
         toStatus: "قيد التحليل"
       }],
@@ -555,7 +557,7 @@ export function upsertAnalyzedVersion(input: {
         id: makeId("action"),
         action: "EDITED",
         label: "إنشاء إصدار جديد بعد تعديل محتوى معتمد",
-        actor: DEMO_USER_NAME,
+        actor: actorName(),
         at: timestamp,
         fromStatus: "معتمد",
         toStatus: "قيد التحليل",
@@ -588,7 +590,7 @@ export function upsertAnalyzedVersion(input: {
     id: makeId("action"),
     action: "ANALYZED",
     label: "تحليل المحتوى",
-    actor: DEMO_USER_NAME,
+    actor: actorName(),
     at: timestamp,
     toStatus: version.status,
     details: `الإصدار ${version.version} — امتثال ${input.review.complianceScore}% — مخاطر ${input.review.riskLevel}`
@@ -619,7 +621,7 @@ export function approveContentVersion(contentId: string, versionNumber: number) 
   const timestamp = now();
   version.status = "معتمد";
   version.approvedAt = timestamp;
-  version.approvedBy = DEMO_USER_NAME;
+  version.approvedBy = actorName();
   version.updatedAt = timestamp;
   record.approvedVersion = versionNumber;
   record.currentVersion = versionNumber;
@@ -630,7 +632,7 @@ export function approveContentVersion(contentId: string, versionNumber: number) 
     id: makeId("action"),
     action: "APPROVED",
     label: "اعتماد المحتوى ونتائج التحليل والمراجع",
-    actor: DEMO_USER_NAME,
+    actor: actorName(),
     at: timestamp,
     fromStatus: "جاهز للاعتماد",
     toStatus: "معتمد",
@@ -662,7 +664,7 @@ export function attachVisualsToVersion(
     id: makeId("action"),
     action: "SAVED",
     label: "حفظ المرئيات مع المحتوى في السجل",
-    actor: DEMO_USER_NAME,
+    actor: actorName(),
     at: timestamp,
     details: `الإصدار ${versionNumber} — ${stamped.map((v) => v.visualTypeLabel).join("، ")}`
   });
@@ -739,7 +741,7 @@ export function markContentShared(contentId: string, versionNumber: number) {
     id: makeId("action"),
     action: "SHARED",
     label: "تجهيز المحتوى للمشاركة",
-    actor: DEMO_USER_NAME,
+    actor: actorName(),
     at: timestamp,
     fromStatus: "معتمد",
     toStatus: "معتمد",

@@ -1521,7 +1521,7 @@ export default function ContentReviewPage() {
               }`}
             />
             )}
-            {/* الإرشاد المباشر داخل القائمة المطوية نفسه (بقرار معتمد) — لا صندوق منفصل تحته */}
+            {/* الإرشاد المباشر داخل القائمة المطوية نفسها (بقرار معتمد) — لا صندوق منفصل تحته */}
             <div className="mt-3">
               <InlineContentGuidance review={review} draftText={text} loading={loading} />
             </div>
@@ -2239,7 +2239,7 @@ export default function ContentReviewPage() {
         ) : null}
         {/* ★ بقرار معتمد: مصادر التحقق الحي تُعرض ولا تُرمى — مميزة بوضوح عن
             المصادر المعتمدة أعلاه: هذه عُثر عليها أثناء تدقيق إحالات النص (تحقُّق)،
-            لا مصادر استند إليها الإنشاء (اعتماد). لا قائمة مطوية فارغة: لا مصادر ⇐ لا تظهر. */}
+            لا مصادر استند إليها الإنشاء (اعتماد). لا قائمة مطوية فارغة: لا مصادر ⇒ لا تظهر. */}
         {review?.verifiedWebSources?.length ? (
           <details className="mt-3 w-full max-w-full overflow-hidden rounded-xl border border-line bg-white p-4" open>
             <summary className="cursor-pointer text-sm font-semibold text-info">

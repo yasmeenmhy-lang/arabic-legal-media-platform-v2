@@ -215,7 +215,7 @@ const PREMIUM_TYPE_STYLE: Record<string, string> = {
   executive: "KPI / report visual: مؤشرات ودوائر نسب وبطاقات أرقام تنفيذية",
   image: "poster/card design: ملصق تصميمي بعناصر نصية ورسومية — ليس صورة فوتوغرافية",
   quote_card: "quote card: بطاقة اقتباس أنيقة بعلامات تنصيص كبيرة — نصان فقط داخل الصورة: العنوان وجملة الاقتباس منسوخين حرفياً بخط كبير؛ لا أي نص آخر إطلاقاً",
-  // بقرار معتمد: الكاروسيل والستوري بورد يخرجان مرئياً احترافياً من OpenAI افتراضياً —
+  // بقرار معتمد: الشرائح المتتابعة ولوحة المشاهد تخرجان مرئياً احترافياً من OpenAI افتراضياً —
   // بمستوى استوديوهات التصميم التحريري (مراجع Pinterest المعتمدة): كثافة تحريرية ورسوم توضيحية غنية
   carousel: "premium editorial carousel sheet, studio-grade Instagram carousel design: sequence of numbered cards laid out on one sheet, each card a rich editorial composition — hand-crafted flat object illustrations and line icons (objects, documents, symbols — strictly no people or faces) integrated into every card, decorative editorial ornaments (frames, ticks, dotted paths), alternating background tones, strong cover card and closing card, a cohesive sophisticated palette freely chosen to best suit the subject, dense but organized like a top design studio template — NOT a plain list of boxes; TEXT: nearly text-free — the ONLY Arabic text is one short cover title (2-4 words); card numbers as Arabic-Indic numerals; every idea expressed through illustration and icons, never through written sentences",
   storyboard: "premium illustrated storyboard sheet, film-production quality: numbered cinematic frames in 16:9 with rich flat illustrations of each scene (environments, props, and objects only — strictly no people, faces, or characters — drawn in an elegant editorial illustration style), scene number badges, duration tags, camera-direction arrows, a winding visual flow connecting frames, decorative editorial ornaments, a sophisticated background and palette freely chosen to best suit the story — like a professional animation studio's illustrated storyboard, NOT plain empty rectangles; TEXT: nearly text-free — the ONLY Arabic text is one short sheet title (2-4 words); frame numbers and durations as numerals; scenes communicate purely through illustration, never through written sentences",
@@ -665,7 +665,7 @@ const MM_ACCENTS = BAR_COLORS;
 // أرقام هندية للترقيم التحريري في الراسمات
 const MM_AR = ["١", "٢", "٣", "٤", "٥", "٦", "٧", "٨"];
 
-// ── المحركات المفعّلة بقرار معتمد ملزم: بطاقة اقتباس، كاروسيل، ستوري بورد، مخطط موشن ──
+// ── المحركات المفعّلة بقرار معتمد ملزم: بطاقة اقتباس، شرائح متتابعة، لوحة المشاهد، مخطط رسوم متحركة ──
 
 interface QuoteCardData { title: string; quote: string; attribution?: string; note?: string }
 interface CardsData { title: string; subtitle?: string; cards: { tag: string; heading: string; line1: string; line2?: string; meta?: string }[] }
@@ -693,7 +693,7 @@ function cardsDataPrompt(desc: string, kind: "carousel" | "storyboard" | "motion
 }
 
 // بطاقة الاقتباس — لغة هوية بصرية بمستوى استوديو (مرجعية معتمدة):
-// عالم لوني واحد ملتزم (أخضر غابي داكن متدرج + ذهبي وحيد)، عنصر بصري متكرر حلقات متحدة
+// عالم لوني واحد ملتزم (أخضر غابي داكن متدرج + ذهبي وحيد)، عنصر زخرفي من حلقات متحدة
 // المركز ينزف خارج اللوحة، شرارة ذهبية، واقتباس أبيض ضخم هو بطل التصميم.
 const DK_BG1 = "#FCFCFD", DK_BG2 = "#F7FDF9", DK_LINE = "#DFF6E7"; // Gray-25 → SA-25، خطوط SA-100
 const DK_TEXT = "#0D121C", DK_MINT = "#4D5761", DK_GOLD = "#B87B02", DK_GOLD_DEEP = "#DBA102";
@@ -701,7 +701,7 @@ const DK_TEXT = "#0D121C", DK_MINT = "#4D5761", DK_GOLD = "#B87B02", DK_GOLD_DEE
 function spark(cx: number, cy: number, r: number, fill: string, opacity = 1): string {
   return `<path d="M${cx} ${cy - r} C${cx + r * 0.22} ${cy - r * 0.28} ${cx + r * 0.28} ${cy - r * 0.22} ${cx + r} ${cy} C${cx + r * 0.28} ${cy + r * 0.22} ${cx + r * 0.22} ${cy + r * 0.28} ${cx} ${cy + r} C${cx - r * 0.22} ${cy + r * 0.28} ${cx - r * 0.28} ${cy + r * 0.22} ${cx - r} ${cy} C${cx - r * 0.28} ${cy - r * 0.22} ${cx - r * 0.22} ${cy - r * 0.28} ${cx} ${cy - r}Z" fill="${fill}" opacity="${opacity}"/>`;
 }
-// حلقات متحدة المركز — عنصر بصري متكرر الهوية الكبير (ينزف خارج الحواف)
+// حلقات متحدة المركز — عنصر الهوية الزخرفي الكبير (ينزف خارج الحواف)
 function rings(cx: number, cy: number, base: number, n: number, stroke: string): string {
   return Array.from({ length: n }, (_, k) =>
     `<circle cx="${cx}" cy="${cy}" r="${base + k * 46}" fill="none" stroke="${stroke}" stroke-width="1.5" opacity="${(0.5 - k * 0.09).toFixed(2)}"/>`
@@ -752,7 +752,7 @@ function renderCardsSheetSvg(d: CardsData, variant: "carousel" | "storyboard" | 
   const n = Math.max(cards.length, 1);
   const FW = 332, FH = 200; // إطار المشهد الفيلمي 16:9
   const spX = W - PAD - 30;
-  const variantLabel = variant === "carousel" ? "كاروسيل" : variant === "storyboard" ? "ستوري بورد" : "مخطط موشن جرافيك";
+  const variantLabel = variant === "carousel" ? "شرائح متتابعة" : variant === "storyboard" ? "لوحة المشاهد" : "مخطط رسوم متحركة";
   const unitLabel = variant === "carousel" ? "بطاقات" : variant === "storyboard" ? "مشاهد" : "لقطات";
 
   // ── القياس قبل الرسم: الارتفاعات من النصوص الكاملة بلا قصّ ──
@@ -844,7 +844,7 @@ function renderCardsSheetSvg(d: CardsData, variant: "carousel" | "storyboard" | 
     }
   };
 
-  // ── كتلة الإطار الفيلمي: شريط فيلم بثقوبه + مشهد افتتاحي بالمشهد + رسم مشهدي + شارة مدة + مسار صوت/حركة ──
+  // ── كتلة الإطار الفيلمي: شريط فيلم بثقوبه + لوح المشهد + رسم مشهدي + شارة مدة + مسار صوت/حركة ──
   const frameBlock = (i: number, y0: number, c: { tag: string; meta?: string }, acc: string): string => {
     const fx = PAD + 26, fy = y0 + 32;
     const holes = (hx: number) => Array.from({ length: 6 }, (_, k) =>
@@ -856,7 +856,7 @@ ${Array.from({ length: 5 }, (_, k) => { const kx = fx + 24 + k * ((FW - 48) / 4)
       : `<path d="M${fx + 8} ${fy + FH + 30} ${wave}" stroke="${acc}" stroke-width="2" fill="none" opacity="0.75"/>
 <circle cx="${fx + FW - 18}" cy="${fy + FH + 28}" r="12" stroke="${acc}" stroke-width="2" fill="none"/>
 <rect x="${fx + FW - 22}" y="${fy + FH + 21}" width="8" height="10" rx="4" fill="${acc}"/>`;
-    // هوية إطار مميزة لكل تنسيق: الستوري بورد شريط فيلم بكلابر — الموشن شاشة داكنة بشبكة وأسهم حركة
+    // هوية إطار مميزة لكل تنسيق: لوحة المشاهد شريط فيلم بلوح مشهد — الرسوم المتحركة شاشة داكنة بشبكة وأسهم حركة
     const shell = variant === "motion"
       ? `<g filter="url(#crdShad)"><rect x="${fx}" y="${fy}" width="${FW}" height="${FH}" rx="16" fill="${INK}"/></g>
 <rect x="${fx + 10}" y="${fy + 10}" width="${FW - 20}" height="${FH - 20}" rx="10" fill="#FFFFFF"/>
@@ -935,7 +935,7 @@ ${c.meta ? `<rect x="${PAD + 20}" y="${y0 + 20}" width="118" height="28" rx="14"
     }
   });
 
-  // ── المسار الزمني الختامي (ستوري بورد/موشن): مقاطع ملونة مرقّمة بمددها ──
+  // ── المسار الزمني الختامي (لوحة المشاهد/الرسوم المتحركة): مقاطع ملونة مرقّمة بمددها ──
   const tlBlock = (ty: number): string => {
     const x0 = PAD + 60, x1 = PAD + BW - 24;
     const segW = (x1 - x0 - (n - 1) * 8) / n;
@@ -952,7 +952,7 @@ ${c.meta ? `<text x="${sx + segW / 2}" y="${ty + 100}" text-anchor="middle" font
 ${segs}`;
   };
 
-  // ── غلاف الكاروسيل: عمق متدرج وزوايا مزخرفة ونقاط عدّ البطاقات ──
+  // ── غلاف الشرائح المتتابعة: عمق متدرج وزوايا مزخرفة ونقاط عدّ البطاقات ──
   const coverBlock = (cy0: number): string => {
     const pips = Array.from({ length: n }, (_, k) =>
       `<circle cx="${W / 2 + ((n - 1) * 14) - k * 28}" cy="${cy0 + coverH - 64}" r="6" fill="${k === 0 ? "#FFFFFF" : "none"}" stroke="#FFFFFF" stroke-width="2"/>`).join("");
@@ -1502,7 +1502,7 @@ export async function POST(request: Request) {
 
   // ════════════════════════════════════════════════════════════════════════
   // التوجيه الذكي (بقرار معتمد بعد تجربة فعلية أثبتت تشويه نموذج الصور للعربي الكثيف):
-  // - الأنواع الغنية بالنص (إنفوجرافيك، بطاقة، كاروسيل، ستوري بورد، موشن، رسم بياني، خريطة
+  // - الأنواع الغنية بالنص (إنفوجرافيك، بطاقة، شرائح متتابعة، لوحة مشاهد، رسوم متحركة، رسم بياني، خريطة
   //   ذهنية) → المحرك المتجهي SVG: عربي مثالي مضمون + قابل للتعديل + تصدير PowerPoint.
   // - صورة الغلاف وحدها (نص قليل) → نموذج الصور بثلاث نسخ: الفن يتألق والنص القليل يُحتمل.
   // ════════════════════════════════════════════════════════════════════════
@@ -1673,11 +1673,11 @@ export async function POST(request: Request) {
     }
   }
 
-  // ── كاروسيل / ستوري بورد / مخطط موشن — راسم بطاقات مشترك ──────────────────
+  // ── الشرائح المتتابعة / لوحة المشاهد / مخطط الرسوم المتحركة — راسم بطاقات مشترك ──
   if (visualType === "carousel" || visualType === "storyboard" || visualType === "motion_script") {
     const variant = visualType === "carousel" ? "carousel" as const : visualType === "storyboard" ? "storyboard" as const : "motion" as const;
     try {
-      // سقف أوسع: ستوري بورد من ستة مشاهد عربية غنية يتجاوز ٩٠٠ رمز فيقتطع JSON ويفشل التحليل
+      // سقف أوسع: لوحة مشاهد من ستة مشاهد عربية غنية تتجاوز ٩٠٠ رمز فيقتطع JSON ويفشل التحليل
       let data: CardsData;
       try {
         data = parseJson<CardsData>(await callExtractor(apiKey, 2000, cardsDataPrompt(engineDescription, variant)));
