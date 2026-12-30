@@ -44,7 +44,7 @@ function IndicatorShell({ id, title, tone, badge, defaultOpen = false, staticSum
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const hasDetails = Boolean(children);
-  // وضع الملخّص الثابت (يُستخدم في رَيل الحاسب): العنوان والحالة واضحان دائماً بلا سهم طيّ.
+  // وضع الملخّص الثابت (يُستخدم في الشريط الجانبي على الحاسب): العنوان والحالة واضحان دائماً بلا سهم طيّ.
   if (staticSummary) {
     return (
       <Panel id={id} className={`scroll-mt-24 border-t-4 shadow-md ${toneBorder(tone)}`}>

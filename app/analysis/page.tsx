@@ -2714,7 +2714,7 @@ export default function ContentReviewPage() {
               </a>
             </Panel>
 
-            {/* المؤشرات المساندة — منقولة إلى الرَّيل على الحاسب: تحت «توصية النشر» وفوق «اعتماد النسخة».
+            {/* المؤشرات المساندة — منقولة إلى الشريط الجانبي على الحاسب: تحت «توصية النشر» وفوق «اعتماد النسخة».
                 نفس البطاقات والقيم والتفاصيل المدخلة، بصيغة الملخّص الثابت بلا سهم طيّ. */}
             <div className="space-y-4">
               <SectionTitle title="المؤشرات المساندة للتوصية" />
@@ -2725,7 +2725,7 @@ export default function ContentReviewPage() {
               <ReadinessIndicatorCard review={review} staticSummary />
             </div>
 
-            {/* اعتماد النسخة — في الرَّيل على الحاسب (نفس الزر والمنطق والأسباب) */}
+            {/* اعتماد النسخة — في الشريط الجانبي على الحاسب (نفس الزر والمنطق والأسباب) */}
             <Panel>
               <SectionTitle title="7. اعتماد النسخة" />
               <button type="button" onClick={requestApproval} disabled={approved || approving || approveBlocked} className="inline-flex items-center gap-2 rounded-md bg-palm px-5 py-2.5 text-white disabled:cursor-not-allowed disabled:opacity-50"><Save size={16} />{approved ? "تم اعتماد النسخة" : approving ? "جار الاعتماد..." : "اعتماد النسخة الحالية"}</button>
@@ -2744,7 +2744,7 @@ export default function ContentReviewPage() {
               })() : null}
             </Panel>
 
-            {/* المشاركة والتصدير — في الرَّيل على الحاسب (نفس الأزرار والوظائف) */}
+            {/* المشاركة والتصدير — في الشريط الجانبي على الحاسب (نفس الأزرار والوظائف) */}
             <Panel>
               <SectionTitle title="8. المشاركة والتصدير" />
               <div className="flex flex-wrap gap-3">
