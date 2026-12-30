@@ -296,7 +296,7 @@ export default function ContentManagementPage() {
     return "high";
   }, []);
 
-  // حالة امتثال النسخة الحالية — لفلتر عمود الامتثال
+  // حالة امتثال النسخة الحالية — لمرشّح عمود الامتثال
   const complianceKeyOf = useCallback((record: StoredContentRecord): "ok" | "issues" | "none" => {
     const current = record.versions.find((v) => v.version === record.currentVersion) ?? record.versions.at(-1);
     const analysis = current?.analysis ? normalizeReviewResult(current.analysis) : undefined;
@@ -332,7 +332,7 @@ export default function ContentManagementPage() {
   // نتائج القائمة المنسدلة — كل السجل بالتركيز، ويُصفّى بالكتابة
   // (أُلغيت القائمة المنسدلة للبحث — التصفية الحية المباشرة حلت محلها بقرار معتمد)
 
-  // رقم ثابت لكل محتوى بترتيب الإنشاء — لا يتغيّر بالفلترة أو الترتيب أو الجهاز (createdAt مُزامَن)
+  // رقم ثابت لكل محتوى بترتيب الإنشاء — لا يتغيّر بالترشيح أو الترتيب أو الجهاز (createdAt مُزامَن)
   const serialById = useMemo(() => {
     const ordered = [...records].sort((a, b) => {
       const byCreated = String(a.createdAt ?? "").localeCompare(String(b.createdAt ?? ""));

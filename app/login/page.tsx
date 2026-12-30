@@ -7,7 +7,7 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
-// الرئيسية داخل شل المنصة ومكوّناتها (PageHeader/Panel) — الخط والألوان والأحجام
+// الرئيسية داخل إطار المنصة ومكوّناتها (PageHeader/Panel) — الخط والألوان والأحجام
 // من المنصة نفسها. المزايا أيقونة + عنوان فقط. محتوى صادق بلا أرقام أو شعارات.
 const FEATURES = [
   { icon: Sparkles, tone: "text-palm", bg: "bg-mintDeep", title: "إنشاء المحتوى" },

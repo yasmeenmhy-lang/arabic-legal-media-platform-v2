@@ -27,7 +27,7 @@ export const CONTENT_RECORDS_KEY = "lawyer-media:content-records:v2";
 export const ACTIVE_CONTENT_KEY = "lawyer-media:active-content";
 export const DEMO_USER_NAME = "حساب تجريبي";
 // اسم منفّذ الإجراء في سجل الأعمال: الحساب الداخل فعلاً، والتجريبي عند غيابه
-const actorName = () => getSessionUser() || DEMO_USER_NAME;
+export const actorName = () => getSessionUser() || DEMO_USER_NAME;
 
 export type ContentAction = {
   id: string;
@@ -79,7 +79,7 @@ export type StoredContentVersion = {
   references: ProfessionalOfficialReference[];
   // المصادر الموثوقة التي جلبها البحث الحي عند الإنشاء أو إعادة الصياغة —
   // بقرار معتمد تنتقل مع المحتوى إلى التحليل التفصيلي، فيراها المحامي
-  // مثبتة مع نتيجته. كانت تُعرض في الاستديو فقط وتضيع بمغادرة الصفحة.
+  // مثبتة مع نتيجته. كانت تُعرض في الاستوديو فقط وتضيع بمغادرة الصفحة.
   webSources?: { title: string; url: string }[];
   // ★ سجل حوكمة المصادر للنسخة (بقرار معتمد في المراجعة قبل النشر):
   // تصريح المادة (١٠) وسياق إنفاذها يُحفظان مع النسخة فلا يضيع سياق المصارحة

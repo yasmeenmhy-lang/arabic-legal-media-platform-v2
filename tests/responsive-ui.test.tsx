@@ -47,6 +47,7 @@ describe("responsive layout primitives", () => {
     const panel = container.querySelector("section");
     expect(panel?.className).toContain("w-full");
     expect(panel?.className).toContain("max-w-full");
-    expect(panel?.className).toContain("overflow-hidden");
+    // القصّ أفقي فقط بقرار موثق في Panel: يمنع تجاوز العرض ولا يقصّ القوائم المنسدلة
+    expect(panel?.className).toContain("overflow-x-clip");
   });
 });

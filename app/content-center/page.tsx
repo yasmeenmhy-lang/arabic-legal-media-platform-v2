@@ -62,7 +62,7 @@ import { specialties } from "@/lib/specialties";
 import {
   approveContentVersion,
   attachVisualsToVersion,
-  DEMO_USER_NAME,
+  actorName,
   getActiveContentSelection,
   loadContentRecords,
   markContentShared,
@@ -204,7 +204,7 @@ const SUPPORTED_VISUAL_OUTPUTS: Partial<Record<ContentKind, VisualOutputsSpec>> 
     title: "حوّل هذا النص إلى مرئي داعم",
     optIn: "حوّل هذا النص إلى مرئي داعم (اختياري)",
     options: [
-      { key: "summary_infographic", label: "إنفوجرافيك ملخص", engine: "infographic" },
+      { key: "summary_infographic", label: "إنفوغراف ملخص", engine: "infographic" },
       { key: "concept_map", label: "خريطة مفاهيم", engine: "mindmap" },
       { key: "numbers_chart", label: "رسم بياني", hint: "إذا وجدت أرقام", engine: "chart" },
       { key: "quote_card", label: "بطاقة اقتباس", engine: "quote_card" },
@@ -215,7 +215,7 @@ const SUPPORTED_VISUAL_OUTPUTS: Partial<Record<ContentKind, VisualOutputsSpec>> 
     title: "حوّل هذا النص إلى مرئي داعم",
     optIn: "حوّل هذا النص إلى مرئي داعم (اختياري)",
     options: [
-      { key: "simple_infographic", label: "إنفوجرافيك مبسط", engine: "infographic" },
+      { key: "simple_infographic", label: "إنفوغراف مبسط", engine: "infographic" },
       { key: "cover_image", label: "صورة غلاف", engine: "image", premium: true },
       { key: "awareness_card", label: "بطاقة توعوية", engine: "quote_card" },
       { key: "short_carousel", label: "شرائح متتابعة قصيرة", engine: "carousel" },
@@ -634,7 +634,7 @@ function createDraftRecord(
         id: `${id}-action-1`,
         action: "CREATED",
         label: "تم الإنشاء من مركز المحتوى",
-        actor: DEMO_USER_NAME,
+        actor: actorName(),
         at: timestamp,
         toStatus: "مسودة",
         details: stampedVisuals.length
@@ -718,7 +718,7 @@ export default function ContentStudioPage() {
   const [vtSectionOpen, setVtSectionOpen] = useState(false);
   const [vtPlanCollapsed, setVtPlanCollapsed] = useState(false);
   const [providerInfo, setProviderInfo] = useState<{ mode?: string; openai: boolean; gemini: boolean; premiumAvailable: boolean; openaiVerified?: boolean; verifyNote?: string } | null>(null);
-  // الخيار المختار من خريطة المخرجات الداعمة (يميز مثلاً «إنفوجرافيك ملخص» عن «بطاقة توعوية»)
+  // الخيار المختار من خريطة المخرجات الداعمة (يميز مثلاً «إنفوغراف ملخص» عن «بطاقة توعوية»)
   const [vtOutputChoice, setVtOutputChoice] = useState("");
   // الخطة البصرية المقترحة — تُراجع وتُعدل ثم تُعتمد قبل التوليد
   const [vtPlan, setVtPlan] = useState<VisualPlan | null>(null);
@@ -1337,8 +1337,8 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
   // التحليل ولا تضيع نتيجته. نفس أسلوب مهام الإنشاء الخلفية تماماً: الخادم يسجّل مهمة
   // ويرد فوراً برقمها، ويكمل التحليل عبر waitUntil ولو غادر المستخدم الصفحة أو
   // أغلقت المتصفح؛ وعند العودة يُستأنف الاستطلاع تلقائياً وتظهر النتيجة بلا فقدان.
-  // مفتاح خاص بالاستديو وحده — كل صفحة تستأنف مهامها المعلّقة هي فقط: مهمة بدأتها
-  // صفحة المراجعة لا يخطفها الاستديو فيغطي نتائج محفوظة بشاشة «المحرك يعمل»
+  // مفتاح خاص بالاستوديو وحده — كل صفحة تستأنف مهامها المعلّقة هي فقط: مهمة بدأتها
+  // صفحة المراجعة لا يخطفها الاستوديو فيغطي نتائج محفوظة بشاشة «المحرك يعمل»
   const PENDING_REVIEW_KEY = "lawyer-media:pending-review:studio";
 
   async function pollReviewJob(jobId: string): Promise<{ data?: ReviewResult; error?: string; costUsd?: number; balanceUsd?: number }> {
@@ -1743,7 +1743,7 @@ function toStoredGovernance(gov: ServerGovernance | undefined, notice: string | 
     try {
       const visuals = await collectSessionVisuals();
       // محتوى محفوظ ومحلَّل مسبقاً (contentId قائم): لا يُنشأ سجل جديد منفصل بلا تحليل —
-      // كان ذلك يحوّل «الاختيار النشط» لنسخة فارغة فيختفي التقييم من الاستديو والسجل
+      // كان ذلك يحوّل «الاختيار النشط» لنسخة فارغة فيختفي التقييم من الاستوديو والسجل
       // والمراجعة معاً. تُلحق المرئيات بالسجل القائم ويبقى الاختيار النشط عليه بتحليله.
       if (contentId) {
         // محتوى محلَّل مسبقاً محفوظ أصلاً تلقائياً لحظة اكتمال التحليل — لا داعي

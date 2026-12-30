@@ -270,7 +270,7 @@ export default function ContentReviewPage() {
   // بقرار معتمد: المرئيات تنتقل مع المحتوى — تُعرض في المراجعة القانونية مع إصدارها
   const [savedVisuals, setSavedVisuals] = useState<StoredVisual[]>([]);
   // بقرار معتمد: المصادر الموثوقة المجلوبة عند الإنشاء تنتقل مع المحتوى
-  // وتُعرض مثبتة في التحليل التفصيلي — كانت تُعرض في الاستديو وحده فتضيع
+  // وتُعرض مثبتة في التحليل التفصيلي — كانت تُعرض في الاستوديو وحده فتضيع
   const [savedWebSources, setSavedWebSources] = useState<{ title: string; url: string }[]>([]);
   // سجل حوكمة المصادر المحفوظ مع النسخة — تصريح المادة (١٠) يظهر عند الفتح
   // والمراجعة والتصدير ملاحظةً مرافقة، فلا يضيع سياق المصارحة (بقرار معتمد)
@@ -531,7 +531,7 @@ export default function ContentReviewPage() {
     setRecordsLoaded(true);
     // بقرار معتمد: فتح صفحة المراجعة من التبويب = نموذج نظيف دائماً.
     // المحتوى النشط يُحمَّل فقط عند فتح صريح (open=1): زر «فتح» في السجل،
-    // أو زر «التحليل التفصيلي» في الاستديو — لا نص «معلّقاً» من جلسة سابقة.
+    // أو زر «التحليل التفصيلي» في الاستوديو — لا نص «معلّقاً» من جلسة سابقة.
     // زر العودة يتبع الصفحة التي فتحت منها هذه المراجعة (السجل أو مركز المحتوى)
     setCameFromRecords(new URLSearchParams(window.location.search).get("from") === "records");
     if (new URLSearchParams(window.location.search).get("open") !== "1") return;
@@ -623,7 +623,7 @@ export default function ContentReviewPage() {
   // التحليل ولا تضيع نتيجته. الخادم يسجّل مهمة ويرد فوراً برقمها ويكملها عبر waitUntil
   // ولو غادر المستخدم الصفحة، وعند العودة يُستأنف الاستطلاع تلقائياً بلا فقدان.
   // مفتاح خاص بصفحة المراجعة وحدها — كل صفحة تستأنف مهامها المعلّقة هي فقط،
-  // فلا يخطف الاستديو مهمة بدأتها المراجعة ولا العكس
+  // فلا يخطف الاستوديو مهمة بدأتها المراجعة ولا العكس
   const PENDING_REVIEW_KEY = "lawyer-media:pending-review:review";
 
   async function pollReviewJob(jobId: string): Promise<{ data?: ReviewResult; error?: string; costUsd?: number; balanceUsd?: number }> {
