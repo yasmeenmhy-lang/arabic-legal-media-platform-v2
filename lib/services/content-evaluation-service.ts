@@ -358,8 +358,8 @@ function hasFramework(context?: ReviewContext): boolean {
   return Boolean(context?.contentType || context?.channel || context?.audience || context?.purpose);
 }
 
-// ★★ سطر الفهم المثبّت (بقرار معتمد): «الأسلوب العامي مقبول إذا كان نص
-// يوميات أو تعليق أو رسالة — فكاتبه لا يكتب مقالة». فحدّ الأسلوب يُقاس بطبيعة النص
+// ★★ سطر الفهم المثبّت (قرار معتمد): الأسلوب العامي مقبول إذا كان النص
+// يوميات أو تعليقاً أو رسالة — فكاتبه لا يكتب مقالة. فحدّ الأسلوب يُقاس بطبيعة النص
 // الفعلية، وهي معلومة الآن من الفهم المثبّت — لا تُظنّ ولا تُفترض مقالاً.
 function buildUnderstandingLine(context?: ReviewContext): string {
   const u = context?.understanding;
