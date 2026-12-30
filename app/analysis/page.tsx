@@ -2001,7 +2001,7 @@ export default function ContentReviewPage() {
             ))}
           </div>
         </div>
-        {/* التخصص — إجباري بقرارها، متوائم مع الاستوديو */}
+        {/* التخصص — إجباري بقرار معتمد، متوائم مع الاستوديو */}
         <div className={`mb-4 lg:mb-0 ${Boolean(review) && !isEditing ? "pointer-events-none opacity-60" : ""}`}>
           <FieldLabel label="التخصص" required />
           <MobileSelect value={specialty} onChange={setSpecialty} placeholder="اختر التخصص" options={specialties.map((s) => ({ value: s, label: s }))} />

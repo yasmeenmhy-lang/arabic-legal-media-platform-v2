@@ -54,8 +54,8 @@ async function governTextFull(
   opts?: { checkLanguage?: boolean }
 ): Promise<GovernTextFullResult> {
   const checkLanguage = opts?.checkLanguage !== false;
-  // متتابعتان لا متوازيتان — بقرار معتمد: «الامتثال عنصر أساسي في قياس
-  // المخاطر»، وهو أساس عام لا يخصّ شاشة المراجعة. فالمقياس الذي يحكم بلا علم
+  // متتابعتان لا متوازيتان — بقرار معتمد: الامتثال عنصر أساسي في قياس
+  // المخاطر، وهو أساس عام لا يخصّ شاشة المراجعة. فالمقياس الذي يحكم بلا علم
   // بالمخالفة ناقصٌ سواء عُرض للمحامي أم استُعمل بوابةً داخلية كما هنا.
   const gov = await runSemanticAnalysis(text, context, contentKind);
   const evaluation = checkLanguage ? await evaluateContent(text, context, gov.findings) : null;
