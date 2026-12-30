@@ -1416,7 +1416,7 @@ export default function ContentReviewPage() {
         <div>
 
         {/* عنوان المحتوى والنص محل المراجعة — بقرار معتمد: ظاهران دائماً خارج
-            الأكورديون، حتى في عرض النتائج، فلا يحتاج المستخدم فتح السياق ليرى محتواه */}
+            القائمة المطوية، حتى في عرض النتائج، فلا يحتاج المستخدم فتح السياق ليرى محتواه */}
         {/* بحث لفتح محتوى محفوظ سابقاً وتحميله للمراجعة — في الأعلى مكان عنوان المحتوى */}
         {savedRecords.length > 0 ? (
           <div className={hasSelectedContent ? "relative" : "analysis-record-picker relative"} ref={recordSearchRef}>
