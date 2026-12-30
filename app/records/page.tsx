@@ -626,7 +626,7 @@ export default function ContentManagementPage() {
         {transferMsg ? <p className="w-full text-sm text-palm">{transferMsg}</p> : null}
       </div>
 
-      {/* بحث حي مباشر (بقرار معتمد — «طريقة البحث ليست عملية»): الكتابة تصفي
+      {/* بحث حي مباشر (قرار معتمد بعد استبعاد البحث بزر مستقل): الكتابة تصفي
           الجدول والقائمة فوراً بلا قوائم منسدلة، مع عدّاد النتائج داخل الصندوق */}
       <div className="records-control-deck">
       {records.length > 0 ? (

@@ -634,7 +634,7 @@ ${briefType
       // داعم لادعاء مثبت في الخريطة — لا لمجرد وجود مصادر في الملف
       const article10 = dossier ? article10ViolationsWithProof(candidateText, proofList) : article10Violations(candidateText, 0);
       // ★ بوابة اكتمال الاستناد داخل الجولات: حكم جوهري مستخرج لم يدخل النص
-      // يعاد للتصحيح بتوجيه محدد — «كتب تحليلاً ناقصاً» إخفاق لا يُسلَّم (بقرار معتمد)
+      // يعاد للتصحيح بتوجيه محدد — التحليل الناقص إخفاق لا يُسلَّم (قرار معتمد)
       const missingEssentialEvidence = dossier
         ? (dossier.evidence ?? []).filter((e) =>
             e.relevance === "جوهري" &&

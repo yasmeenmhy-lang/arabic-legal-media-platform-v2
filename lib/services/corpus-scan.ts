@@ -71,7 +71,7 @@ export async function judgeByRules(text: string, timeoutMs = 150_000): Promise<F
     const client = new Anthropic({ apiKey });
     const message = await client.messages.create(
       {
-        // أعلى مستوى فهم بقرار معتمد: أقوى نموذج + تفكير تمهيدي قبل الحكم
+        // قرار معتمد: أعلى مستوى فهم — النموذج الأقوى مع تفكير تمهيدي قبل الحكم
         model: "claude-opus-5",
         thinking: { type: "adaptive" },
         max_tokens: 12000,

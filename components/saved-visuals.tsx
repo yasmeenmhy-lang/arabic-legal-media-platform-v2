@@ -3,7 +3,7 @@
 import { Download } from "lucide-react";
 import type { StoredVisual } from "@/lib/content-record-store";
 
-// بقرار معتمد: «المحتوى المرئي ينتقل لا يختفي» — معرض موحد يعرض مرئيات الإصدار
+// قرار معتمد: المحتوى المرئي ينتقل مع محتواه ولا يختفي — معرض موحد يعرض مرئيات الإصدار
 // في كل محطة ينتقل إليها المحتوى (المراجعة، النشر، الجدولة، التخطيط) من مصدر واحد
 export function SavedVisualsGallery({
   visuals,
